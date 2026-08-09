@@ -7,7 +7,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 class CodehubApplicationTests {
 
     @Test
-    void contextLoads() {
+    void applicationContextLoads() {
     }
 
 }
