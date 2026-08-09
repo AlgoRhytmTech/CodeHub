@@ -9,14 +9,13 @@ import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
+import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.ResponseBody;
 
-@RestController
-@RequestMapping("/api/auth")
+@Controller
 public class AuthController {
 
     private final AuthService authService;
@@ -25,7 +24,23 @@ public class AuthController {
         this.authService = authService;
     }
 
-    @PostMapping("/register")
+    @GetMapping("/login")
+    public String loginPage() {
+        return "auth/login";
+    }
+
+    @GetMapping("/register")
+    public String registerPage() {
+        return "auth/register";
+    }
+
+    @GetMapping("/forgot-password")
+    public String forgotPasswordPage() {
+        return "auth/forgot-password";
+    }
+
+    @PostMapping("/api/auth/register")
+    @ResponseBody
     public ResponseEntity<UserResponse> register(
             @Valid @RequestBody RegisterRequest request
     ) {
@@ -34,7 +49,8 @@ public class AuthController {
         return ResponseEntity.ok(response);
     }
 
-    @PostMapping("/login")
+    @PostMapping("/api/auth/login")
+    @ResponseBody
     public ResponseEntity<UserResponse> login(
             @Valid @RequestBody LoginRequest request,
             HttpServletRequest httpRequest
@@ -44,11 +60,11 @@ public class AuthController {
         return ResponseEntity.ok(response);
     }
 
-    @PostMapping("/logout")
+    @PostMapping("/api/auth/logout")
+    @ResponseBody
     public ResponseEntity<Void> logout(
             HttpServletRequest request
     ) {
-
         HttpSession session = request.getSession(false);
 
         if (session != null) {
@@ -58,7 +74,8 @@ public class AuthController {
         return ResponseEntity.noContent().build();
     }
 
-    @GetMapping("/me")
+    @GetMapping("/api/auth/me")
+    @ResponseBody
     public ResponseEntity<UserResponse> me(
             Authentication authentication
     ) {
