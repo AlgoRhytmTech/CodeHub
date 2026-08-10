@@ -7,7 +7,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 
-	<link href="/css/output.css" rel="stylesheet">
+	<link href="CSS/output.css" rel="stylesheet">
 
 	<style>
 		@keyframes fade {
@@ -79,8 +79,7 @@ bg-[radial-gradient(ellipse_at_50%_75%,rgba(0,180,210,0.35)_0%,rgba(0,120,150,0.
 			animate-[fade_0.8s_ease-in-out_0.5s_both]">
 
 			<input type="checkbox"
-				   id="rememberMe"
-				name="rememberMe"
+				name="remember"
 				class="mr-2 accent-cyan-500">
 
 			Remember me
@@ -133,25 +132,25 @@ bg-[radial-gradient(ellipse_at_50%_75%,rgba(0,180,210,0.35)_0%,rgba(0,120,150,0.
 	<script>
 
 		const form = document.getElementById("loginForm");
+
 		const error = document.getElementById("error");
+
 
 		form.addEventListener("submit", async (e) => {
 
 			e.preventDefault();
 
-			error.textContent = "";
-			error.classList.add("hidden");
 
 			const data = {
+
 				usernameOrEmail:
-						document.getElementById("usernameOrEmail").value.trim(),
+					document.getElementById("usernameOrEmail").value,
 
 				password:
-				document.getElementById("password").value,
+					document.getElementById("password").value
 
-				rememberMe:
-				document.getElementById("rememberMe").checked
 			};
+
 
 			try {
 
@@ -163,44 +162,38 @@ bg-[radial-gradient(ellipse_at_50%_75%,rgba(0,180,210,0.35)_0%,rgba(0,120,150,0.
 						"Content-Type": "application/json"
 					},
 
-					credentials: "same-origin",
-
 					body: JSON.stringify(data)
 
 				});
 
-				let result = null;
 
-				const contentType = response.headers.get("content-type");
+				const result = await response.json();
 
-				if (contentType &&
-						contentType.includes("application/json")) {
-
-					result = await response.json();
-
-				}
 
 				if (!response.ok) {
 
-					error.textContent =
-							result?.message ||
-							"Invalid username/email or password.";
+					error.textContent = result.message;
 
 					error.classList.remove("hidden");
 
 					return;
 				}
 
-				window.location.href = "/dashboard";
 
-			} catch (e) {
+				console.log(result);
 
-				console.error("Login request failed:", e);
+				window.location.href = "/";
+
+			}
+			catch (e) {
 
 				error.textContent =
-						"Unable to connect to the server. Please try again.";
+					"Something went wrong. Please try again.";
 
 				error.classList.remove("hidden");
+
+				console.log(e);
+
 			}
 
 		});
