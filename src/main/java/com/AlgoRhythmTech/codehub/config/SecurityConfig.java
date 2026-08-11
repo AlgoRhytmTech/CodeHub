@@ -42,7 +42,10 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
+                                "/",
                                 "/login",
+                                "/repository",
+                                "/commit",
                                 "/forgot-password",
                                 "/register",
                                 "/css/**",
