@@ -39,14 +39,14 @@ bg-[radial-gradient(ellipse_at_50%_75%,rgba(0,180,210,0.35)_0%,rgba(0,120,150,0.
 		class="w-[90%] sm:w-2/3 md:w-1/2 lg:w-1/3 mx-auto p-3 sm:p-5 text-lg sm:text-xl">
 
 
-		<label for="username"
+		<label for="userName"
 			class="block w-full mb-2 animate-[fade_0.8s_ease-in-out_0.1s_both]">
 			UserName
 		</label>
 
 		<input type="text"
-			name="username"
-			id="username"
+			name="userName"
+			id="userName"
 			placeholder="UserName"
 			class="w-full mb-5 outline-none border-2 rounded-2xl py-2 px-3
 			bg-transparent border-[#142033]
@@ -207,7 +207,7 @@ bg-[radial-gradient(ellipse_at_50%_75%,rgba(0,180,210,0.35)_0%,rgba(0,120,150,0.
 
 			const data = {
 
-				username: document.getElementById("username").value,
+				userName: document.getElementById("userName").value,
 
 				email: document.getElementById("email").value,
 
@@ -217,6 +217,7 @@ bg-[radial-gradient(ellipse_at_50%_75%,rgba(0,180,210,0.35)_0%,rgba(0,120,150,0.
 
 				confirmPassword: document.getElementById("confirm-password").value
 			};
+			console.log(JSON.stringify(data));
 
 
 			try {
@@ -233,23 +234,24 @@ bg-[radial-gradient(ellipse_at_50%_75%,rgba(0,180,210,0.35)_0%,rgba(0,120,150,0.
 				});
 
 
-				const result = await response.json();
+				const result = await response.text();
 
 
 				if (!response.ok) {
 
-					serverError.textContent = result.message;
+					serverError.textContent = result;
 
 					serverError.classList.remove("hidden");
 
 					return;
 				}
 
-				success.textContent = "Registration successful";
+				success.textContent = result;
 
 				success.classList.remove("hidden");
 
-
+				window.location.href = "/login";
+				
 				console.log(result);
 
 			}

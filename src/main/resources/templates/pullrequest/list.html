@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html th:replace="~{fragments/repository-nav::layout(~{::main})}">
+
+<main class="col-span-1 md:col-span-4">
+
+    <!-- Page Header -->
+    <div class="flex flex-col sm:flex-row
+                sm:items-center sm:justify-between
+                gap-3
+                p-4
+                border-b border-gray-700">
+
+        <div>
+            <h1 class="text-xl md:text-2xl font-semibold">
+                Pull Requests
+            </h1>
+
+            <p class="text-xs md:text-sm text-gray-400 mt-1">
+                Review and manage repository pull requests
+            </p>
+        </div>
+
+        <!-- Create PR -->
+        <a href="/create"
+           class="px-3 py-2
+                  border border-gray-600
+                  rounded-md
+                  text-sm
+                  hover:bg-[#15191f]">
+
+            <i class="fa-solid fa-code-pull-request mr-2"></i>
+            Create pull request
+
+        </a>
+
+    </div>
+
+
+    <!-- Filters -->
+    <div class="p-3 border-b border-gray-700
+                overflow-x-auto">
+
+        <div class="flex gap-2 min-w-max">
+        
+        	 <a href="/pulls"
+               class="px-3 py-2
+                     border border-gray-700 rounded-md
+                      text-sm">
+
+                All
+
+            </a>
+
+            <a th:href="@{/pulls(filter='OPEN')}"
+               class="px-3 py-2
+                     border border-gray-700 rounded-md
+                      text-sm">
+
+                Open
+
+            </a>
+
+            <a th:href="@{/pulls(filter='CLOSED')}"
+               class="px-3 py-2
+                      border border-gray-700
+                      rounded-md
+                      text-sm">
+
+                Closed
+
+            </a>
+
+            <a th:href="@{/pulls(filter='MERGED')}"
+               class="px-3 py-2
+                      border border-gray-700
+                      rounded-md
+                      text-sm">
+
+                Merged
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Pull Request List -->
+    <div class="mx-2 md:mx-10 my-4
+                border border-gray-700
+                rounded-lg
+                overflow-hidden" th:each="pull:${pulls}">
+
+        <!-- Backend generates pull requests -->
+
+        <div class="p-4
+                    border-b border-gray-800 cursor-pointer
+                    hover:bg-[#15191f]"  th:onclick="${pull.status.name() == 'OPEN'}
+    ? |window.location.href='@{/pull/{id}(id=${pull.id})}'|
+    : |window.location.href='@{/pull/merge/{id}(id=${pull.id})}'|">
+
+            <div class="flex flex-col gap-3">
+
+                <!-- PR title -->
+                <div class="flex items-start
+                            justify-between gap-3">
+
+                    <div>
+
+                        <span
+                           class="font-medium
+                                  hover:text-blue-400" th:text="${pull.title}">
+
+                            Add authentication feature
+
+                        </span>
+
+                        <div class="text-xs
+                                    text-gray-500 mt-1">
+
+                            # <span th:text="${pull.id}"></span>
+
+                        </div>
+                      	
+
+                    </div>
+                    
+                    
+
+                    <span class="px-2 py-1
+                                 border border-green-700
+                                 text-green-400
+                                 rounded-md
+                             	    text-xs" th:text="${pull.status}">
+
+                        Open
+
+                    </span>
+
+                </div>
+
+
+                <!-- Source / Target -->
+                <div class="flex flex-wrap
+                            items-center gap-2
+                            text-xs md:text-sm
+                            text-gray-400">
+
+                    <span class="font-mono" th:text="${pull.sourceBranch}">
+                        auth
+                    </span>
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                    <span class="font-mono" th:text="${pull.targetBranch}">
+                        main
+                    </span>
+
+                </div>
+
+
+                <!-- Author / Activity -->
+                <div class="flex flex-wrap
+                            gap-4
+                            text-xs text-gray-500">
+
+                    <span th:text="${pull.user.displayName}">
+                    
+                        Author Name
+                    </span>
+
+                    
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Pagination -->
+    <div class="flex justify-center
+                items-center gap-2
+                my-5">
+
+        <button
+            type="button"
+            class="px-3 py-2
+                   border border-gray-700
+                   rounded-md
+                   hover:bg-[#15191f]">
+
+            <i class="fa-solid fa-chevron-left"></i>
+
+        </button>
+
+        <span class="px-3 py-2">
+            1
+        </span>
+
+        <button
+            type="button"
+            class="px-3 py-2
+                   border border-gray-700
+                   rounded-md
+                   hover:bg-[#15191f]">
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+        </button>
+
+    </div>
+    
+    <script type="text/javascript">
+    	
+    </script>
+
+</main>
+
+
+
+</html>

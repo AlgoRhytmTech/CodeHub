@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html th:replace="~{fragments/nav::layout(~{::main})}">
+
+<main class="p-4 md:p-8">
+
+    <!-- Profile Header -->
+    <div class="border-b border-gray-700 pb-8">
+
+        <div class="flex flex-col md:flex-row items-center md:items-start gap-6">
+
+            <!-- Avatar -->
+            <div class="flex items-center justify-center
+                        w-24 h-24 bg-red-300
+                        rounded-full
+                        border border-gray-700
+                        bg-gray-900">
+
+                <i class="fa-solid fa-user text-4xl text-gray-400"></i>
+
+            </div>
+
+
+            <!-- User Information -->
+            <div class="text-center md:text-left">
+
+                <h1 class="text-3xl md:text-4xl font-bold tracking-tight"
+                    th:text="${session.loggedInUser.displayName}">
+
+                    Display Name
+
+                </h1>
+
+                <p class="text-gray-400 mt-1 text-lg"
+                   th:text="'@' + ${session.loggedInUser.userName}">
+
+                    @username
+
+                </p>
+                
+                <a href="/setting">Update profile</a>
+
+            </div>
+
+        </div>
+
+    </div>
+    
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-8">
+
+        <!-- Contributions -->
+        <div class="border border-gray-700
+                    rounded-xl
+                    p-5
+                    bg-gray-900/40
+                    hover:border-gray-500
+                    transition">
+			
+            <div class="flex items-center gap-2 text-sm text-gray-500" >
+
+               Bio
+
+            </div>
+
+            <div class="text-xl  mt-2" th:if="${session.loggedInUser.bio==null}" th:text="'No bio yet'">
+                
+            </div>
+            <div class="text-xl  mt-2" th:unless="${session.loggedInUser.bio==''}" th:text="${session.loggedInUser.bio}">
+                
+            </div>
+            
+
+        </div>
+        
+        </div>
+
+
+    <!-- Activity / Contributions Summary -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-8">
+
+        <!-- Contributions -->
+        <div class="border border-gray-700
+                    rounded-xl
+                    p-5
+                    bg-gray-900/40
+                    hover:border-gray-500
+                    transition">
+
+            <div class="flex items-center gap-2 text-sm text-gray-500">
+
+                <i class="fa-solid fa-code-commit"></i>
+
+                Contributions
+
+            </div>
+
+            <div class="text-2xl font-semibold mt-2">
+                0
+            </div>
+
+        </div>
+
+
+        <!-- Public Repositories -->
+        <div class="border border-gray-700
+                    rounded-xl
+                    p-5
+                    bg-gray-900/40
+                    hover:border-gray-500
+                    transition">
+
+            <div class="flex items-center gap-2 text-sm text-gray-500">
+
+                <i class="fa-solid fa-code-branch"></i>
+
+                Repositories
+
+            </div>
+
+            <div class="text-2xl font-semibold mt-2" th:text="${repositories.size()}">
+                0
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Public Repositories -->
+    <section>
+
+        <div class="flex justify-between items-center mb-5">
+
+            <h2 class="text-xl md:text-2xl font-semibold">
+                 Repositories
+            </h2>
+
+        </div>
+
+
+        <!-- Repository List -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+            <div th:each="repository : ${repositories}"
+                 class="border border-gray-700
+                        rounded-xl
+                        p-5
+                        bg-gray-900/40
+                        hover:border-gray-500
+                        hover:-translate-y-0.5
+                        transition">
+
+                <!-- Repository Header -->
+                <div class="flex items-start justify-between gap-3">
+
+                    <div class="flex items-center gap-2 min-w-0">
+
+                        <i class="fa-solid fa-book text-gray-500"></i>
+
+                        <a th:href="@{/repository/{id}(id=${repository.id})}"
+                           th:text="${repository.name}"
+                           class="font-semibold truncate hover:underline">
+
+                            Repository Name
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- Visibility -->
+                    <span th:text="${repository.visiblity}"
+                          class="shrink-0
+                                 px-2.5 py-1
+                                 border border-gray-700
+                                 rounded-full
+                                 text-xs
+                                 text-gray-400">
+
+                        PUBLIC
+
+                    </span>
+
+                </div>
+
+
+                <!-- Repository Description -->
+                <p class="text-sm text-gray-500 mt-3">
+                    Repository description
+                </p>
+
+
+                <!-- Repository Stats -->
+                <div class="flex items-center gap-5
+                            text-xs text-gray-500
+                            mt-5">
+
+                    <span class="flex items-center gap-1.5">
+
+                        <i class="fa-regular fa-star"></i>
+
+                        0
+
+                    </span>
+
+
+                    <span class="flex items-center gap-1.5">
+
+                        <i class="fa-solid fa-code-fork"></i>
+
+                        0
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- No Public Repositories -->
+        <div th:if="${repositories.isEmpty()}"
+             class="border border-gray-700
+                    rounded-xl
+                    p-10
+                    text-center
+                    text-gray-500">
+
+            <i class="fa-solid fa-folder-open text-2xl mb-3"></i>
+
+            <p>
+                No public repositories.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Activity -->
+    <section class="mt-10">
+
+        <h2 class="text-xl md:text-2xl font-semibold mb-5">
+            Recent Activity
+        </h2>
+
+        <div class="border border-gray-700
+                    rounded-xl
+                    p-6
+                    bg-gray-900/40">
+
+            <div class="flex items-center gap-3 text-gray-500" th:each="activity:${activities}">
+
+                <i class="fa-solid fa-clock"></i>
+
+                <p class="text-sm" th:text="${activity.title}">
+                    Recent developer activity
+                </p>
+
+            </div>
+
+        </div>
+        
+        
+
+    </section>
+
+</main>
+
+</html>
