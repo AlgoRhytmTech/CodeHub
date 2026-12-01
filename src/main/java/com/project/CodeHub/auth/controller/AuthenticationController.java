@@ -28,17 +28,13 @@ public class AuthenticationController {
 	
 	@GetMapping("/forgot-Password")
 	public String ShowForgotPassword() {
-		if (session.getAttribute("loggedInUser") == null) {
-	        return "redirect:/login";
-	    }
+		
 		return "auth/forgot-password";
 	}
 	
 	@GetMapping("/verify-mail")
 	public String VerifyOtp() {
-		if (session.getAttribute("loggedInUser") == null) {
-	        return "redirect:/login";
-	    }
+		
 		return "auth/verify-mail";
 	}
 	
