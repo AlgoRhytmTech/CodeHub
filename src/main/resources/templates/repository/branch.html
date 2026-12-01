@@ -1,0 +1,76 @@
+<html th:replace="~{fragments/repository-nav::layout(~{::main})}">
+
+<main>
+
+    <div class="p-6">
+
+        <h1 class="text-2xl font-bold mb-6">
+            Create New Branch
+        </h1>
+
+        <form >
+
+            <input type="hidden"
+                   name="id"
+                   id="id"
+                   th:value="${reposit.id}">
+
+            <div class="mb-4">
+
+                <label class="block mb-2">
+                    Branch name
+                </label>
+
+                <input type="text"
+                       name="name"
+                       id="name"
+                       placeholder="e.g. feature-auth"
+                       required
+                       class="w-full p-3 rounded">
+
+            </div>
+
+            <button type="button" onclick="create()"
+                    class="px-4 py-2 rounded border">
+                Create Branch
+            </button>
+
+        </form>
+
+    </div>
+	
+		<script type="text/javascript">
+			async function create(){
+				const branch=document.getElementById("name").value;
+				const id=document.getElementById("id").value;
+				
+				if(branch===""){
+					alert("Branch name cannot be empty")
+					window.location.reload()
+				}
+				
+				const formData=new FormData();
+				formData.append("name", branch);
+				formData.append("id", id);
+				
+				
+				const response=await fetch(`/api/branch/create`,{
+					method:"post",
+					body:formData
+				});
+				
+				const result=await response.text();
+				if(result===""){
+					alert("Branch created Successfully");
+					window.location.href=`/branches/${id}`;
+				}
+				else{
+					alert(result);
+				}
+				
+				
+			}
+		</script>
+	
+</main>
+</html>

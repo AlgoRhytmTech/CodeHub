@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+
+<html th:replace="~{fragments/repository-nav::layout(~{::main})}">
+
+<main class="col-span-1 md:col-span-4">
+
+    <!-- PR Header -->
+    <div class="p-4 border-b border-gray-700">
+
+        <div class="text-sm md:text-xl">
+            <span th:text="${pullRequest.user.displayName}">Owner</span>
+            /
+            <span th:text="${pullRequest.repository.name}">Repository Name</span>
+        </div>
+
+        <div class="mt-4">
+
+            <h1 class="text-xl md:text-2xl font-semibold">
+                <span th:text="${pullRequest.id}" id="id">#12</span>
+                <span th:text="${pullRequest.title}">Add authentication feature</span>
+            </h1>
+
+            <div class="mt-2 text-sm text-gray-400">
+
+                <span class="px-2 py-1 border
+                             border-green-700
+                             text-green-400
+                             rounded-md" th:text="${pullRequest.status}">
+                    Open
+                </span>
+
+                <span class="ml-2">
+                    <span th:text="${pullRequest.sourceBranch}">feature</span> → <span th:text="${pullRequest.targetBranch}">main</span>
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Description -->
+    <div class="mx-2 md:mx-10 my-5">
+
+        <div class="border border-gray-700
+                    rounded-lg p-4">
+
+            <h2 class="font-medium mb-3">
+                Description
+            </h2>
+
+            <p class="text-sm text-gray-300" th:text="${pullRequest.description}">
+                Pull request description
+            </p>
+
+        </div>
+
+    </div>
+
+	<div class="grid grid-cols-1 md:grid-cols-2 mx-2 md:mx-10 my-5 border border-gray-700
+                    rounded-lg p-4" >
+		<div >
+			<h2 class="font-medium mb-3">Files need to Add</h2>
+			<div th:each="add:${adds}">
+				<span class="text-sm text-gray-300"  th:text="${add.fileName}"></span>
+			</div>
+		</div>
+		<div >
+			<h2 class="font-medium mb-3">Files need to delete</h2>
+			<div th:each="delete:${deletes}">
+				<span class="text-sm text-gray-300"  th:text="${delete.fileName}"></span>
+			</div>
+		</div>
+	</div>
+    <!-- Review / Merge Actions -->
+    <div class="mx-2 md:mx-10 my-5
+                flex flex-wrap gap-2">
+
+
+        <div type="button"
+        		id="merge"
+                class="px-3 py-2
+                       border border-gray-600
+                       rounded-md cursor-pointer">
+
+            Merge
+
+        </div>
+        
+         <div type="button"
+        		id="close"
+                class="px-3 py-2
+                       border border-gray-600
+                       rounded-md cursor-pointer">
+
+            Close
+
+        </div>
+        
+
+    </div>
+    
+    <script type="text/javascript">
+    	const btn=document.getElementById("merge");
+    	const closeBtn=document.getElementById("close");
+    	const id=document.getElementById("id").textContent;
+    	console.log(id)
+    	
+    	btn.addEventListener("click",async()=>{
+    		
+    		const response=await fetch(`/api/pullRequest/merge/${id}`,{
+    			method:"POST"
+    		})
+    		
+    		const result=await response.text();
+    		if(result===""){
+    			alert("Merged Successfully");
+    			window.location.href="/pull/merge/"+id;
+    			return;
+    		}
+    		else{
+    			alert(result);
+    			window.location.reload();
+    		}
+    		
+    	})
+    	
+    	closeBtn.addEventListener("click",async()=>{
+    		const response=await fetch(`/api/pullRequest/status/${id}`,{
+    			method:"POST"
+    		})
+    		
+    		const result= await response.text();
+    		if(result===""){
+    			alert("Pull request closed successfully")
+    			window.location.href="/pulls";
+    			return;
+    		}
+    		else{
+    			alert(result)
+    		}
+    	})
+    	
+    	
+    </script>
+ 		
+</main>
+
+</html>

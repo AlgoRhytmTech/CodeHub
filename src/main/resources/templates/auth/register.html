@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<title>Register | CodeHub</title>
+
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<link href="CSS/output.css" rel="stylesheet">
+
+	<style>
+		@keyframes fade {
+
+			from {
+				opacity: 0;
+				transform: translateY(15px);
+			}
+
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+
+		}
+	</style>
+</head>
+
+<body class="min-h-screen bg-[#080d18] text-white
+bg-[radial-gradient(ellipse_at_50%_75%,rgba(0,180,210,0.35)_0%,rgba(0,120,150,0.18)_30%,transparent_65%),radial-gradient(ellipse_at_0%_90%,rgba(70,30,180,0.35)_0%,transparent_35%),radial-gradient(ellipse_at_100%_90%,rgba(20,80,180,0.35)_0%,transparent_35%)]">
+
+	<h2 class="text-center text-4xl sm:text-5xl mt-16 sm:mt-20 mb-6
+	animate-[fade_0.8s_ease-in-out]">
+		Register
+	</h2>
+
+
+	<form id="registerForm"
+		class="w-[90%] sm:w-2/3 md:w-1/2 lg:w-1/3 mx-auto p-3 sm:p-5 text-lg sm:text-xl">
+
+
+		<label for="userName"
+			class="block w-full mb-2 animate-[fade_0.8s_ease-in-out_0.1s_both]">
+			UserName
+		</label>
+
+		<input type="text"
+			name="userName"
+			id="userName"
+			placeholder="UserName"
+			class="w-full mb-5 outline-none border-2 rounded-2xl py-2 px-3
+			bg-transparent border-[#142033]
+			animate-[fade_0.8s_ease-in-out_0.2s_both]
+			transition-all duration-300
+			focus:border-cyan-500 focus:scale-[1.02]"
+			required>
+
+
+		<label for="email"
+			class="block w-full mb-2 animate-[fade_0.8s_ease-in-out_0.1s_both]">
+			Email
+		</label>
+
+		<input type="email"
+			name="email"
+			id="email"
+			placeholder="Enter your email"
+			class="w-full mb-5 outline-none border-2 rounded-2xl py-2 px-3
+			bg-transparent border-[#142033]
+			animate-[fade_0.8s_ease-in-out_0.2s_both]
+			transition-all duration-300
+			focus:border-cyan-500 focus:scale-[1.02]"
+			required>
+
+
+		<label for="displayName"
+			class="block w-full mb-2 animate-[fade_0.8s_ease-in-out_0.1s_both]">
+			Name
+		</label>
+
+		<input type="text"
+			name="displayName"
+			id="displayName"
+			placeholder="Enter your name"
+			class="w-full mb-5 outline-none border-2 rounded-2xl py-2 px-3
+			bg-transparent border-[#142033]
+			animate-[fade_0.8s_ease-in-out_0.2s_both]
+			transition-all duration-300
+			focus:border-cyan-500 focus:scale-[1.02]"
+			required>
+
+
+		<label for="password"
+			class="block w-full mb-2 animate-[fade_0.8s_ease-in-out_0.1s_both]">
+			Password
+		</label>
+
+		<input type="password"
+			id="password"
+			name="password"
+			placeholder="Enter your password"
+			class="w-full mb-5 outline-none border-2 rounded-2xl py-2 px-3
+			bg-transparent border-[#142033]
+			animate-[fade_0.8s_ease-in-out_0.2s_both]
+			transition-all duration-300
+			focus:border-cyan-500 focus:scale-[1.02]"
+			required>
+
+
+		<label for="confirm-password"
+			class="block w-full mb-2 animate-[fade_0.8s_ease-in-out_0.1s_both]">
+			Confirm Password
+		</label>
+
+		<input type="password"
+			id="confirm-password"
+			name="confirmPassword"
+			placeholder="Confirm Password"
+			class="w-full mb-5 outline-none border-2 rounded-2xl py-2 px-3
+			bg-transparent border-[#142033]
+			animate-[fade_0.8s_ease-in-out_0.2s_both]
+			transition-all duration-300
+			focus:border-cyan-500 focus:scale-[1.02]"
+			required>
+
+
+		<input type="submit"
+			id="submit"
+			value="Register"
+			class="w-full p-2 rounded-2xl bg-cyan-600 cursor-pointer
+			transition-all duration-300
+			hover:bg-cyan-500 hover:-translate-y-1
+			hover:shadow-lg active:scale-95
+			animate-[fade_0.8s_ease-in-out_0.5s_both]"
+			disabled>
+
+		<h4 id="error"
+			class="text-red-500 hidden mt-3 text-sm">
+			Password and Confirm password does not match
+		</h4>
+
+		<h4 id="serverError"
+			class="text-red-500 hidden mt-3 text-sm">
+		</h4>
+
+		<h4 id="success"
+			class="text-green-400 hidden mt-3 text-sm">
+			Registration successful
+		</h4>
+
+
+		<h4 class="w-full mt-3 text-sm sm:text-base
+		animate-[fade_0.8s_ease-in-out_0.7s_both]">
+
+			Already have an account?
+
+			<a href="/login"
+				class="text-cyan-400 transition-all duration-300 hover:text-cyan-200">
+				Login Now
+			</a>
+
+		</h4>
+
+	</form>
+
+
+	<script>
+
+		const p = document.getElementById("password");
+		const cp = document.getElementById("confirm-password");
+
+		const msg = document.getElementById("error");
+		const serverError = document.getElementById("serverError");
+		const success = document.getElementById("success");
+
+		const btn = document.getElementById("submit");
+		const form = document.getElementById("registerForm");
+
+		p.addEventListener("input", check);
+		cp.addEventListener("input", check);
+
+
+		function check() {
+
+			if (p.value !== cp.value) {
+
+				msg.classList.remove("hidden");
+
+				btn.disabled = true;
+
+			}
+			else {
+
+				msg.classList.add("hidden");
+
+				btn.disabled = false;
+			}
+		}
+
+		form.addEventListener("submit", async (e) => {
+
+			e.preventDefault();
+
+			serverError.classList.add("hidden");
+			success.classList.add("hidden");
+
+
+			const data = {
+
+				userName: document.getElementById("userName").value,
+
+				email: document.getElementById("email").value,
+
+				displayName: document.getElementById("displayName").value,
+
+				password: document.getElementById("password").value,
+
+				confirmPassword: document.getElementById("confirm-password").value
+			};
+			console.log(JSON.stringify(data));
+
+
+			try {
+
+				const response = await fetch("/api/auth/register", {
+
+					method: "POST",
+
+					headers: {
+						"Content-Type": "application/json"
+					},
+
+					body: JSON.stringify(data)
+				});
+
+
+				const result = await response.text();
+
+
+				if (!response.ok) {
+
+					serverError.textContent = result;
+
+					serverError.classList.remove("hidden");
+
+					return;
+				}
+
+				success.textContent = result;
+
+				success.classList.remove("hidden");
+
+				window.location.href = "/login";
+				
+				console.log(result);
+
+			}
+			catch (error) {
+
+				serverError.textContent =
+					"Something went wrong. Please try again.";
+
+				serverError.classList.remove("hidden");
+
+				console.log(error);
+			}
+
+		});
+
+	</script>
+
+</body>
+
+</html>

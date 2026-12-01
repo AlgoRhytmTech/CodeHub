@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html th:replace="~{fragments/repository-nav::layout(~{::main})}">
+
+<main class="col-span-1 md:col-span-4">
+
+    <div class="border-b border-gray-700 p-3">
+
+        <div class="text-sm md:text-xl">
+            <span th:text="${user.displayName}">Owner</span>
+            /
+            <span th:text="${reposit.name}">Repository Name</span>
+        </div>
+
+    </div>
+
+
+    <div class="flex flex-col sm:flex-row
+                sm:justify-between
+                sm:items-center
+                gap-3
+                p-4
+                border-b border-gray-700">
+
+        <div>
+            <h1 class="text-xl md:text-2xl font-semibold">
+                Branches
+            </h1>
+
+            <p class="text-xs md:text-sm text-gray-400 mt-1">
+                Manage and explore repository branches
+            </p>
+        </div>
+
+
+        <a th:href="@{/branch/{id}(id=${reposit.id})}"
+            class="px-3 py-2
+                   rounded-md
+                   border border-gray-600
+                   hover:bg-[#15191f]">
+
+            <i class="fa-solid fa-plus mr-2"></i>
+            New branch
+
+        </a>
+
+    </div>
+
+    <div class="mx-2 md:mx-10 my-4
+                border border-gray-700
+                rounded-lg
+                p-4">
+
+        <div class="flex items-center gap-3">
+
+            <i class="fa-solid fa-code-branch"></i>
+
+            <div>
+
+                <div class="text-sm text-gray-400">
+                    Current branch
+                </div>
+
+                <div class="font-medium">
+                    main
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="mx-2 md:mx-10
+                border border-gray-700
+                rounded-lg
+                overflow-hidden">
+
+        <div class="p-3
+                    bg-[#111827]
+                    border-b border-gray-700
+                    font-medium">
+
+            All branches
+
+        </div>
+
+
+        <div class="border-b border-gray-800
+                    p-4
+                    ">
+
+            <div class="flex flex-col md:flex-row
+                        md:items-center
+                        md:justify-between hover:bg-[#15191f] border px-3 py-1 m-2 rounded-lg
+                        gap-3" th:each="branch:${branches}">
+
+                <div class="flex items-center gap-3  ">
+
+                    <i class="fa-solid fa-code-branch"></i>
+
+                    <div>
+
+                        <a href="#"
+                           class="font-medium
+                                  hover:text-blue-400" th:text="${branch.branchName}">
+
+                            main
+
+                        </a>
+
+                        <div class="text-xs
+                                    text-gray-500 mt-1">
+
+                            Last commit:
+                            abc1234
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="flex flex-wrap gap-2">
+
+                    <a
+                         href="/create"
+                        class="px-3 py-1
+                               border border-gray-600
+                               rounded-md
+                               text-xs
+                               hover:bg-[#111827]">
+
+                        Compare
+
+                    </a>
+
+
+                    <button
+                        type="button"
+                        th:onclick="|deleteBranch(${branch.id}, ${reposit.id})|"
+                        class="px-3 py-1
+                               border border-red-800
+                               text-red-400
+                               rounded-md
+                               text-xs
+                               hover:bg-red-950">
+
+                        <i class="fa-solid fa-trash mr-1"></i>
+                        Delete
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    <script type="text/javascript">
+    	async function deleteBranch(id1,id2){
+    		if(confirm("Are you sure you want to delete this branch")){
+    			const response=await fetch(`/api/branch/deleteBranch/${id1}/${id2}`,{
+        			method:"DELETE"
+        		})
+        		const result=await response.text();
+        		if(result===""){
+        			alert("Branch deleted successfully");
+        			window.location.href="/branches/"+id2;
+        		}
+        		else{
+        			alert(result);
+        			window.location.reload();
+        		}
+    		}
+    		
+    		
+    	}
+    </script>
+
+</main>
+
+</html>

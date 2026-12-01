@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<title>Sign In | CodeHub</title>
+
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<link href="CSS/output.css" rel="stylesheet">
+
+	<style>
+		@keyframes fade {
+
+			from {
+				opacity: 0;
+				transform: translateY(15px);
+			}
+
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+
+		}
+	</style>
+</head>
+
+<body class="min-h-screen bg-[#080d18] text-white
+bg-[radial-gradient(ellipse_at_50%_75%,rgba(0,180,210,0.35)_0%,rgba(0,120,150,0.18)_30%,transparent_65%),radial-gradient(ellipse_at_0%_90%,rgba(70,30,180,0.35)_0%,transparent_35%),radial-gradient(ellipse_at_100%_90%,rgba(20,80,180,0.35)_0%,transparent_35%)]">
+
+	<h2 class="text-center text-4xl sm:text-5xl mt-16 sm:mt-20 mb-6
+	animate-[fade_0.8s_ease-in-out]">
+		Login
+	</h2>
+
+
+	<form id="loginForm"
+		class="w-[90%] sm:w-2/3 md:w-1/2 lg:w-1/3 mx-auto p-3 sm:p-5 text-lg sm:text-xl">
+
+
+		<label for="usernameOrEmail"
+			class="block w-full mb-2
+			animate-[fade_0.8s_ease-in-out_0.1s_both]">
+			UserName Or Email
+		</label>
+
+		<input type="text"
+			name="usernameOrEmail"
+			id="usernameOrEmail"
+			placeholder="UserName or Email"
+			class="w-full mb-5 outline-none border-2 rounded-2xl py-2 px-3
+			bg-transparent border-[#142033]
+			animate-[fade_0.8s_ease-in-out_0.2s_both]
+			transition-all duration-300
+			focus:border-cyan-500 focus:scale-[1.02]"
+			required>
+
+
+		<label for="password"
+			class="block w-full mb-2
+			animate-[fade_0.8s_ease-in-out_0.3s_both]">
+			Password
+		</label>
+
+		<input type="password"
+			name="password"
+			id="password"
+			placeholder="Password"
+			class="w-full mb-5 outline-none border-2 rounded-2xl py-2 px-3
+			bg-transparent border-[#142033]
+			animate-[fade_0.8s_ease-in-out_0.4s_both]
+			transition-all duration-300
+			focus:border-cyan-500 focus:scale-[1.02]"
+			required>
+
+
+		<div class="mb-5 text-sm sm:text-base
+			animate-[fade_0.8s_ease-in-out_0.5s_both]">
+
+			<input type="checkbox"
+				name="remember"
+				class="mr-2 accent-cyan-500">
+
+			Remember me
+
+		</div>
+
+
+		<input type="submit"
+			value="Login"
+			class="w-full p-2 rounded-2xl bg-cyan-600 cursor-pointer
+			transition-all duration-300
+			hover:bg-cyan-500 hover:-translate-y-1
+			hover:shadow-lg active:scale-95
+			animate-[fade_0.8s_ease-in-out_0.5s_both]">
+			
+			<input type="hidden" id="redirect" th:value="${redirect}">
+
+
+		<!-- Error message -->
+
+		<h4 id="error"
+			class="w-full mt-3 text-red-500 text-sm sm:text-base hidden">
+		</h4>
+
+
+		<h4 class="w-full mt-5 text-sm sm:text-base
+		animate-[fade_0.8s_ease-in-out_0.6s_both]">
+
+			<a href="/forgot-Password"
+				class="text-cyan-400 transition-all duration-300 hover:text-cyan-200">
+				Forgot password?
+			</a>
+
+		</h4>
+
+
+		<h4 class="w-full mt-3 text-sm sm:text-base
+		animate-[fade_0.8s_ease-in-out_0.7s_both]">
+
+			Don't have an account?
+
+			<a href="/register"
+				class="text-cyan-400 transition-all duration-300 hover:text-cyan-200">
+				Register Now
+			</a>
+
+		</h4>
+
+	</form>
+
+
+	<script>
+
+		const form = document.getElementById("loginForm");
+
+		const error = document.getElementById("error");
+
+
+		form.addEventListener("submit", async (e) => {
+
+			e.preventDefault();
+
+
+			const data = {
+
+				email:
+					document.getElementById("usernameOrEmail").value,
+
+				password:
+					document.getElementById("password").value
+
+			};
+
+
+			try {
+
+				const response = await fetch("/api/auth/login", {
+
+					method: "POST",
+
+					headers: {
+						"Content-Type": "application/json"
+					},
+
+					body: JSON.stringify(data)
+
+				});
+
+
+				const result = await response.text();
+
+
+				if (result!=="") {
+
+					error.textContent = result;
+
+					error.classList.remove("hidden");
+
+					return;
+				}
+
+
+				console.log(result);
+
+				const redirect = document.getElementById("redirect").value;
+
+				if (redirect) {
+				    window.location.href = redirect;
+				} else {
+				    window.location.href = "/";
+				}
+
+			}
+			catch (e) {
+
+				error.textContent =
+					"Something went wrong. Please try again.";
+
+				error.classList.remove("hidden");
+
+				console.log(e);
+
+			}
+
+		});
+
+	</script>
+
+</body>
+
+</html>

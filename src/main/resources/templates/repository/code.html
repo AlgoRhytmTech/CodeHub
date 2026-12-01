@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+
+<html th:replace="~{fragments/repository-nav::layout(~{::main})}">
+
+<main class="col-span-1 md:col-span-4">
+
+    <!-- Repository Identity -->
+    <div class="border-b border-gray-700 p-3">
+
+        <div class="text-sm md:text-xl">
+            <span>Owner</span>
+            /
+            <span>Repository Name</span>
+
+            <sup class="ml-2 px-2 py-1 border rounded-lg text-xs">
+                public
+            </sup>
+        </div>
+
+    </div>
+
+
+    <!-- Branch + Commit -->
+    <div class="flex flex-wrap items-center justify-between
+                gap-3 p-3">
+
+        <!-- Branch -->
+        <div class="inline-flex items-center gap-2
+                    border rounded-xl px-3 py-2">
+
+            <i class="fa-solid fa-code-branch"></i>
+
+            <select class="outline-none bg-transparent">
+                <option value="main">main</option>
+            </select>
+
+        </div>
+
+
+        <!-- Current Commit -->
+        <div class="text-xs md:text-sm text-gray-400">
+
+            <i class="fa-solid fa-code-commit mx-1"></i>
+
+            Commit:
+            <span class="text-gray-200">
+                abc1234
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- Breadcrumb -->
+    <div class="mx-2 md:mx-10
+                border border-gray-700 rounded-lg
+                px-4 py-3
+                overflow-x-auto whitespace-nowrap">
+
+        <i class="fa-solid fa-folder-open mr-2"></i>
+
+        <a class="hover:text-blue-400">
+            Repository
+        </a>
+
+        <span class="mx-2 text-gray-500">/</span>
+
+        <a class="hover:text-blue-400">
+            src
+        </a>
+
+        <span class="mx-2 text-gray-500">/</span>
+
+        <span class="text-gray-300">
+            main
+        </span>
+
+    </div>
+
+
+    <!-- File Explorer -->
+    <div class="mx-2 md:mx-10 my-4
+                overflow-x-auto
+                rounded-lg border border-gray-700">
+
+        <table class="w-full text-white
+                      text-xs md:text-base">
+
+                <tr class="border-b border-gray-700
+                           bg-[#111827]">
+
+                    <th class="px-4 py-3 text-left">
+                        Name
+                    </th>
+
+                    <th class="px-4 py-3 text-left">
+                        Commit message
+                    </th>
+
+                    <th class="px-4 py-3 text-right
+                               whitespace-nowrap">
+
+                        <i class="fa-solid fa-clock-rotate-left mr-2"></i>
+
+                        Latest commit
+
+                    </th>
+
+                </tr>
+            
+                <tr class="border-b border-gray-800
+                           hover:bg-[#15191f]">
+
+                    <td class="px-4 py-3">
+
+                        <a class="flex items-center gap-2
+                                  hover:text-blue-400">
+
+                            <i class="fa-regular fa-folder"></i>
+
+                            <span>
+                                Directory Name
+                            </span>
+
+                        </a>
+
+                    </td>
+
+                    <td class="px-4 py-3 text-gray-400">
+                        Commit message
+                    </td>
+
+                    <td class="px-4 py-3 text-right
+                               text-gray-500">
+
+                        2 hours ago
+
+                    </td>
+
+                </tr>
+
+            
+
+        </table>
+
+    </div>
+
+
+    <!-- Latest Commit -->
+    <div class="mx-2 md:mx-10
+                border border-gray-700
+                rounded-lg p-4">
+
+        <div class="flex items-center gap-2">
+
+            <i class="fa-solid fa-code-commit"></i>
+
+            <span class="font-medium">
+                Latest commit
+            </span>
+
+        </div>
+
+        <div class="mt-2 text-sm text-gray-400">
+
+            <span>
+                abc1234
+            </span>
+
+            <span class="mx-2">
+                Commit message
+            </span>
+
+            <span>
+                2 hours ago
+            </span>
+
+        </div>
+
+    </div>
+
+</main>
+
+</html>

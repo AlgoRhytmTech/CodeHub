@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+
+<html th:replace="~{fragments/repository-nav::layout(~{::main})}">
+
+<main class="col-span-1 md:col-span-4">
+
+    <!-- Header -->
+    <div class="flex items-center justify-between
+                p-4 border-b border-gray-700">
+
+        <div>
+            <h1 class="text-xl md:text-2xl font-semibold">
+                Issues
+            </h1>
+
+            <p class="text-xs md:text-sm text-gray-400 mt-1">
+                Track and manage repository issues
+            </p>
+        </div>
+
+        <a href="#"
+           class="px-3 py-2 border border-gray-600
+                  rounded-md text-sm hover:bg-[#15191f]">
+
+            <i class="fa-solid fa-plus mr-1"></i>
+            New issue
+
+        </a>
+
+    </div>
+
+
+    <!-- Filters -->
+    <div class="p-3 border-b border-gray-700
+                overflow-x-auto">
+
+        <div class="flex gap-2 min-w-max">
+
+            <a href="#"
+               class="px-3 py-2
+                      border border-gray-600
+                      rounded-md text-sm">
+
+                Open
+
+            </a>
+
+            <a href="#"
+               class="px-3 py-2
+                      border border-gray-700
+                      rounded-md text-sm">
+
+                Closed
+
+            </a>
+
+            <a href="#"
+               class="px-3 py-2
+                      border border-gray-700
+                      rounded-md text-sm">
+
+                All
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Issue List -->
+    <div class="mx-2 md:mx-10 my-4
+                border border-gray-700
+                rounded-lg overflow-hidden">
+
+        <!-- Backend generates issues -->
+        <div class="p-4 border-b border-gray-800
+                    hover:bg-[#15191f]">
+
+            <div class="flex gap-3">
+
+                <!-- Status -->
+                <div class="pt-1">
+
+                    <i class="fa-solid fa-circle-check
+                              text-green-400"></i>
+
+                </div>
+
+
+                <div class="flex-1 min-w-0">
+
+                    <!-- Title -->
+                    <div class="flex flex-wrap
+                                items-center gap-2">
+
+                        <a href="#"
+                           class="font-medium
+                                  hover:text-blue-400">
+
+                            Issue title
+
+                        </a>
+
+                        <span class="text-xs text-gray-500">
+                            #12
+                        </span>
+
+                    </div>
+
+
+                    <!-- Metadata -->
+                    <div class="flex flex-wrap
+                                gap-3 mt-2
+                                text-xs text-gray-500">
+
+                        <span>
+                            opened by Author
+                        </span>
+
+                        <span>
+                            Assignee: Developer
+                        </span>
+
+                        <span>
+                            Milestone: v1.0
+                        </span>
+
+                    </div>
+
+
+                    <!-- Labels -->
+                    <div class="flex flex-wrap
+                                gap-2 mt-3">
+
+                        <span class="px-2 py-1
+                                     border border-gray-700
+                                     rounded-full
+                                     text-xs">
+
+                            bug
+
+                        </span>
+
+                        <span class="px-2 py-1
+                                     border border-gray-700
+                                     rounded-full
+                                     text-xs">
+
+                            enhancement
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Pagination -->
+    <div class="flex justify-center
+                items-center gap-2
+                my-5">
+
+        <button type="button"
+                class="px-3 py-2
+                       border border-gray-700
+                       rounded-md">
+
+            <i class="fa-solid fa-chevron-left"></i>
+
+        </button>
+
+        <span class="px-3 py-2">
+            1
+        </span>
+
+        <button type="button"
+                class="px-3 py-2
+                       border border-gray-700
+                       rounded-md">
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+        </button>
+
+    </div>
+
+</main>
+
+</html>
