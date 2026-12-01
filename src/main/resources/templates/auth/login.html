@@ -94,6 +94,8 @@ bg-[radial-gradient(ellipse_at_50%_75%,rgba(0,180,210,0.35)_0%,rgba(0,120,150,0.
 			hover:bg-cyan-500 hover:-translate-y-1
 			hover:shadow-lg active:scale-95
 			animate-[fade_0.8s_ease-in-out_0.5s_both]">
+			
+			<input type="hidden" id="redirect" th:value="${redirect}">
 
 
 		<!-- Error message -->
@@ -106,7 +108,7 @@ bg-[radial-gradient(ellipse_at_50%_75%,rgba(0,180,210,0.35)_0%,rgba(0,120,150,0.
 		<h4 class="w-full mt-5 text-sm sm:text-base
 		animate-[fade_0.8s_ease-in-out_0.6s_both]">
 
-			<a href="#"
+			<a href="/forgot-Password"
 				class="text-cyan-400 transition-all duration-300 hover:text-cyan-200">
 				Forgot password?
 			</a>
@@ -143,7 +145,7 @@ bg-[radial-gradient(ellipse_at_50%_75%,rgba(0,180,210,0.35)_0%,rgba(0,120,150,0.
 
 			const data = {
 
-				usernameOrEmail:
+				email:
 					document.getElementById("usernameOrEmail").value,
 
 				password:
@@ -167,12 +169,12 @@ bg-[radial-gradient(ellipse_at_50%_75%,rgba(0,180,210,0.35)_0%,rgba(0,120,150,0.
 				});
 
 
-				const result = await response.json();
+				const result = await response.text();
 
 
-				if (!response.ok) {
+				if (result!=="") {
 
-					error.textContent = result.message;
+					error.textContent = result;
 
 					error.classList.remove("hidden");
 
@@ -182,7 +184,13 @@ bg-[radial-gradient(ellipse_at_50%_75%,rgba(0,180,210,0.35)_0%,rgba(0,120,150,0.
 
 				console.log(result);
 
-				window.location.href = "/";
+				const redirect = document.getElementById("redirect").value;
+
+				if (redirect) {
+				    window.location.href = redirect;
+				} else {
+				    window.location.href = "/";
+				}
 
 			}
 			catch (e) {

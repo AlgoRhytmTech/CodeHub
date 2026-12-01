@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+
+<html th:replace="~{fragments/layout::layout(~{::main})}">
+
+<main class="p-4 md:p-8">
+
+    <!-- Organization Context -->
+    <div class="border-b border-gray-700 pb-5">
+
+        <p class="text-sm text-gray-400">
+            Organization
+        </p>
+
+        <h1 class="text-2xl md:text-3xl font-semibold mt-1">
+            Organization Name
+        </h1>
+
+    </div>
+
+
+    <!-- Header -->
+    <div class="my-5">
+
+        <h2 class="text-xl font-semibold">
+            Repositories
+        </h2>
+
+    </div>
+
+
+    <!-- Repository List -->
+    <div class="grid grid-cols-1 md:grid-cols-2
+                gap-4">
+
+        <!-- Backend provides repositories[] -->
+        <div class="border border-gray-700
+                    rounded-lg p-4">
+
+            <div class="flex items-center gap-2">
+
+                <a href="#"
+                   class="font-medium
+                          hover:underline">
+
+                    Repository Name
+
+                </a>
+
+                <span class="px-2 py-1
+                             border border-gray-700
+                             rounded-full
+                             text-xs">
+
+                    public
+
+                </span>
+
+            </div>
+
+            <p class="text-sm text-gray-400 mt-2">
+                Repository description
+            </p>
+
+            <div class="text-xs text-gray-500 mt-4">
+                Updated timestamp
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- No Repositories -->
+    <div th:if="${repositories.isEmpty()}"
+         class="p-8 text-center text-gray-500">
+
+        No repositories found.
+
+    </div>
+
+</main>
+
+</html>

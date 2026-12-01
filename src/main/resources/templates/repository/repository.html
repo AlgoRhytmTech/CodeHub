@@ -1,30 +1,44 @@
 <html th:replace="~{fragments/repository-nav::layout(~{::main})}">
 	
-		<main class="" >
+		<main  >
 			<div>
 				<ul class="flex gap-3 md:gap-10 p-2 border-b pb-2 text-xs md:text-xl" >
-					<li> <a><i class="fa-solid fa-code mx-2"></i> Code</a> </li>
+					<li> <a th:href="@{/branches/{id}(id=${reposit.id})}"><i class="fa-solid fa-chart-line mx-2"></i> Branches</a> </li>
+					<li> <a th:href="@{/commits/{id}(id=${reposit.id})}"><i class="fa-solid fa-code mx-2"></i> Commits</a> </li>
 					<li> <a><i class="fa-regular fa-circle-dot mx-2"></i> Issues</a> </li>
-					<li> <a><i class="fa-solid fa-code-pull-request mx-2"></i> Pull request</a> </li>
 					<li> <a><i class="fa-solid fa-chart-line mx-2"></i> Insights</a> </li>
-					<li> <a><i class="fa-solid fa-gear mx-2"></i> Settings</a> </li>
+					<li> <a th:href="@{/contributors/{id}(id=${reposit.id})}"><i class="fa-solid fa-chart-line mx-2"></i> Contributorss</a> </li>
 				</ul>
 			</div>
 			<div class="p-1 border-b border-[#7f7f7f] flex justify-around md:justify-between text-xs md:text-xl">
-				<div class="py-3"> <span>Name</span>/ <span>Repository Name</span> <sup class=" p-1 md:px-2 md:py-1 border rounded-lg">public</sup> </div>
+				<div class="py-3 "> <span > <span th:text="${reposit.owner.displayName}">Name</span> / <span th:text="${reposit.name}">Repository Name</span> </span> <sup class=" p-1 md:px-2 md:py-1 border rounded-lg" th:text="${reposit.visiblity}">public</sup> </div>
 				<div class="flex gap-2 md:gap-5 p-2 text-right">
 					<div class="px-1 md:py-1 md:px-2 border rounded-lg"><i class="fa-regular fa-eye mx-1"></i>Watch <span>0</span> </div>
 					<div class="px-1 md:py-1 md:px-2 border rounded-lg"><i class="fa-regular fa-star mx-1" ></i>Star <span>0</span></div>
 					<div class="px-1 md:py-1 md:px-2 border rounded-lg"><i class="fa-solid fa-code-fork mx-1"></i>Fork <span>0</span></div>
 				</div>
 			</div>
-			<div>
-				<div class="py-1 px-2 border rounded-xl m-3 w-[100px]">
+			<div class="flex justify-between items-center px-2">
+				<div class="py-1 px-2 border flex rounded-xl m-3 w-[140px]">
 					<i class="fa-solid fa-code-branch"></i> 
-					<select class="outline-none ">
-						<option value="main">main</option>
+					<select id="branchSelect" class="outline-none bg-[#080d18]">
+
+					    <option th:each="b : ${branches}"
+					            th:value="${b.branchName}"
+					            th:text="${b.branchName}"
+					            th:selected="${b.branchName == selectedBranch}">
+					    </option>
+					
 					</select>
 				</div>
+				<button
+			        type="button"
+			        id="addFileBtn"
+			        class="px-3 py-2  bg-green-600 text-white rounded-lg hover:bg-green-700"
+			    >
+			        <i class="fa-solid fa-plus mr-1"></i>
+			        <span>Add file/folder</span>
+			    </button>
 			</div>
 			<div class="mx-2 md:mx-10 my-4 overflow-x-auto rounded-lg border border-gray-700">
 
@@ -32,72 +46,316 @@
 			
 			       
 			            <tr class="border-b border-gray-700 bg-[#111827]">
-			                <th class="px-4 py-3 text-left w-1/3">
+			                <th class="px-4 py-3 text-left w-1/4">
 			                    Name
 			                </th>
 			
-			                <th class="px-4 py-3 text-left w-1/3">
+			                <th class="px-4 py-3 text-left w-1/4">
 			                    Commit message
 			                </th>
 			
-			                <th class="px-4 py-3 text-right w-1/3">
+			                <th class="px-4 py-3 text-right w-1/4">
 			                    <i class="fa-solid fa-clock-rotate-left mx-2"></i>
-			                    <span>01</span> Commits
+			                     Commits
 			                </th>
+			                <th class="px-4 py-3 text-right w-1/4"></th>
 			            </tr>
 			       
 			
-			       
-			
-			
-			            <tr class="border-b border-gray-800 hover:bg-[#15191f]">
-			
-			                <td class="px-4 py-3">
-			                    <a class="flex items-center gap-2 hover:text-blue-400">
-			
-			                        <i class="fa-regular fa-folder"></i>
-			
-			                        <span>File/Folder Name</span>
-			
-			                    </a>
-			                </td>
-			
-			                <td class="px-4 py-3 text-gray-400">
-			                    Commit message
-			                </td>
-			
-			                <td class="px-4 py-3 text-right text-gray-500">
-			                    Date
-			                </td>
-			
-			            </tr>
-			            <tr class="border-b border-gray-800 hover:bg-[#15191f]">
-			
-			                <td class="px-4 py-3">
-			                    <a class="flex items-center gap-2 hover:text-blue-400">
-			
-			                        <i class="fa-regular fa-file"></i>
-			
-			                        <span>File/Folder Name</span>
-			
-			                    </a>
-			                </td>
-			
-			                <td class="px-4 py-3 text-gray-400">
-			                    Commit message
-			                </td>
-			
-			                <td class="px-4 py-3 text-right text-gray-500">
-			                    Date
-			                </td>
-			
-			            </tr>
-			
-			
+			           <tr class="border-b border-gray-800 hover:bg-[#15191f]"
+						    th:each="file : ${files}">
+						
+						    <td class="px-4 py-3">
+						
+						        <a class="flex items-center gap-2 hover:text-blue-400"
+						          th:href="@{/repository/{id}(id=${reposit.id}, branch=${selectedBranch}, path=${currentPath + (currentPath.isEmpty() ? '' : '/') + file.name})}">
+						
+						            <i th:if="${file.directory}"
+									   class="fa-solid fa-folder"></i>
+									
+									<i th:unless="${file.directory}"
+									   class="fa-regular fa-file"></i>
+						
+						            <span th:text="${file.name}">
+						                File/Folder Name
+						            </span>
+						            
+						
+						        </a>
+						
+						    </td>
+						
+						    <td class="px-4 py-3 text-gray-400">
+						        Commit message
+						    </td>
+						
+						    <td class="px-4 py-3 text-right text-gray-500" th:text="${#temporals.format(reposit.createdAt, 'dd MMM yyyy, HH:mm')}">
+						        Date
+						        
+						    </td>
+							<td class="text-center">
+			                	<button type="button" 
+			                	th:data-repository-id="${reposit.id}"
+						        th:data-file-name="${file.name}"
+						        onclick="deleteFile(this)"
+								    class="mx-2 px-3 py-1 text-red-400 border border-red-500/40
+								           hover:bg-red-500/10 hover:text-red-300
+								           rounded-lg transition">
+								    <i class="fa-solid fa-trash mr-1"></i>
+			                		Delete
+		                	</button>
+                		</td>
+						
+						</tr>
 			
 			    </table>
 
-</div>
+				</div>
+				
+			<div
+			    id="addFilePanel"
+			    class="hidden mx-2 md:mx-10 my-4 p-6 border border-gray-700 rounded-lg"
+			>
+			    <div
+			        id="dropZone"
+			        class="border-2 border-dashed border-gray-600 rounded-lg p-10 text-center hover:border-blue-400"
+			    >
+			        <i class="fa-solid fa-cloud-arrow-up text-3xl mb-3"></i>
+			
+			        <p class="text-lg">
+			            Drag and drop files or a folder here
+			        </p>
+			
+			        <p class="text-gray-400 text-sm my-2">
+			            or
+			        </p>
+			
+			        <button
+			            type="button"
+			            id="chooseFilesBtn"
+			            class="px-4 py-2 border rounded-lg hover:bg-gray-800"
+			        >
+			            Choose files
+			        </button>
+			        <button
+			            type="button"
+			            id="chooseFolderBtn"
+			            class="px-4 py-2 border rounded-lg hover:bg-gray-800"
+			        >
+			            Choose  folder
+			        </button>
+			        <input
+			            type="file"
+			            id="folderInput"
+			            multiple
+			            webkitdirectory
+			            class="hidden mx-2 outline p-2 rounded-xl"
+			        />
+			
+			        <input
+			            type="file"
+			            id="fileInput"
+			            multiple
+			            class="hidden mx-2 outline p-2 rounded-xl"
+			        />
+			    </div>
+			
+			    <div id="selectedFiles" class="mt-4 hidden">
+			        <h3 class="font-semibold mb-2">Selected files</h3>
+			
+			        <ul id="fileList" class="space-y-1 text-sm text-gray-400 list-none "></ul>
+			
+			        <button
+			            type="button"
+			            id="uploadBtn"
+			            class="mt-4 px-4 py-2 bg-green-600 rounded-lg hover:bg-green-700"
+			        >
+			            Add files
+			        </button>
+			    </div>
+			</div>
+		
+		<script type="text/javascript">
+		console.log(window.location);
+
+		const btn = document.getElementById("addFileBtn");
+		const add = document.getElementById("addFilePanel");
+
+		const inputBtn = document.getElementById("chooseFolderBtn");
+		const input = document.getElementById("folderInput");
+
+		const filePreview = document.getElementById("selectedFiles");
+		const files = document.getElementById("fileList");
+
+		const addbtn = document.getElementById("uploadBtn");
+
+		const chooseFilesBtn = document.getElementById("chooseFilesBtn");
+		const fileInput = document.getElementById("fileInput");
+
+		const urlParams = new URLSearchParams(window.location.search);
+		const currentPath = urlParams.get("path") || "";
+
+		console.log("CURRENT PATH:", currentPath);	
+		
+		const branchSelect=document.getElementById("branchSelect");
+		
+		branchSelect.addEventListener("change", () => {
+
+		    const branch = branchSelect.value;
+
+		    window.location.href =
+		        `/repository/[[${reposit.id}]]?branch=${encodeURIComponent(branch)}`;
+
+		});
+
+
+		// -------------------------
+		// Open Add File Panel
+		// -------------------------
+
+		btn.addEventListener("click", () => {
+		    add.classList.remove("hidden");
+		});
+
+
+		// -------------------------
+		// Choose Normal Files
+		// -------------------------
+
+		chooseFilesBtn.addEventListener("click", () => {
+		    fileInput.click();
+		});
+
+
+		fileInput.addEventListener("change", () => {
+
+		    filePreview.classList.remove("hidden");
+
+		    files.innerHTML = "";
+
+		    for (const file of fileInput.files) {
+
+		        const li = document.createElement("li");
+
+		        li.textContent = file.name;
+
+		        files.appendChild(li);
+		    }
+		});
+
+
+		// -------------------------
+		// Choose Folder
+		// -------------------------
+
+		inputBtn.addEventListener("click", () => {
+		    input.click();
+		});
+
+
+		input.addEventListener("change", () => {
+
+		    filePreview.classList.remove("hidden");
+
+		    files.innerHTML = "";
+
+		    for (const file of input.files) {
+
+		        const li = document.createElement("li");
+
+		        li.textContent = file.webkitRelativePath;
+
+		        files.appendChild(li);
+		    }
+		});
+
+
+		// -------------------------
+		// Upload Files
+		// -------------------------
+
+		addbtn.addEventListener("click", async () => {
+
+		    try {
+		
+		        const path = window.location.pathname;
+		        const id = path.split("/").pop();
+		
+		        const formData = new FormData();
+		        const branch = document.getElementById("branchSelect").value;
+		        formData.append("branch", branch);
+		        formData.append("currentPath", currentPath);
+		
+		        const selectedFiles = input.files.length > 0
+		                ? input.files
+		                : fileInput.files;
+		
+		        for (const file of selectedFiles) {
+		            formData.append("files", file);
+		        }
+		        const filesChanged = selectedFiles.length;
+		        
+		        formData.append("filesChanged",filesChanged)
+		
+		        const response = await fetch(`/api/repo/${id}/files`, {
+		            method: "POST",
+		            body: formData
+		        });
+		
+		        const result = await response.text();
+		
+		        if (result === "") {
+		
+		            alert("Files added successfully");
+		            window.location.reload();
+		
+		        } else {
+		
+		            console.log(result);
+		
+		        }
+		
+		    } catch (e) {
+		
+		        alert("Something went wrong. Please try after few seconds.");
+		        console.log(e);
+		
+		    }
+		
+		});
+		
+		
+		//Delete Files
+		
+		async function deleteFile(button){
+			console.log("you")
+			if(confirm("Are you sure, You want to delete this file")){
+				const repositoryId = button.dataset.repositoryId;
+			    const fileName = button.dataset.fileName;
+			    const branch = document.getElementById("branchSelect").value;
+
+			    console.log(repositoryId);
+			    console.log(fileName);
+			const response = await fetch(
+					`/api/repo/${repositoryId}/file?name=${encodeURIComponent(fileName)}&path=${encodeURIComponent(currentPath)}&branch=${encodeURIComponent(branch)}`,
+		            {
+		                method: "DELETE"
+		            }
+		        );
+				const result=await response.text();
+		        if (result==="") {
+		            alert("Deleted successfully");
+		            window.location.reload();
+		        } else {
+		            alert("Failed to delete");
+		        }
+				
+			}
+			}
+			 	
+		
+			
+		</script>
 				
 		</main>
 	

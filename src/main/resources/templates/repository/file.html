@@ -1,151 +1,151 @@
-<!DOCTYPE html>
-
-<html th:replace="~{fragments/repository-nav::layout(~{::main})}">
-
-<main class="col-span-1 md:col-span-4">
-
-    <div class="border-b border-gray-700 p-3">
-
-        <div class="text-sm md:text-xl">
-            <span>Owner</span>
-            /
-            <span>Repository Name</span>
-        </div>
-
-        <div class="mt-2 text-xs md:text-sm text-gray-400">
-
-            <span>
-                Branch:
-                <span class="text-gray-200">main</span>
-            </span>
-
-            <span class="mx-2">•</span>
-
-            <span>
-                Commit:
-                <span class="text-gray-200">abc1234</span>
-            </span>
-
-        </div>
-
-    </div>
-
-
-    <div class="mx-2 md:mx-10 my-4
-                border border-gray-700 rounded-lg
-                px-4 py-3
-                overflow-x-auto whitespace-nowrap">
-
-        <i class="fa-solid fa-code mr-2"></i>
-
-        <a class="hover:text-blue-400">
-            Repository
-        </a>
-
-        <span class="mx-2 text-gray-500">/</span>
-
-        <a class="hover:text-blue-400">
-            src
-        </a>
-
-        <span class="mx-2 text-gray-500">/</span>
-
-        <a class="hover:text-blue-400">
-            main
-        </a>
-
-        <span class="mx-2 text-gray-500">/</span>
-
-        <span class="text-gray-300">
-            Example.java
-        </span>
-
-    </div>
-
-
-    <div class="mx-2 md:mx-10
-                flex flex-col sm:flex-row
-                justify-between gap-3
-                border border-gray-700
-                rounded-t-lg
-                bg-[#111827]
-                px-4 py-3">
-
-        <div class="flex items-center gap-3">
-
-            <i class="fa-regular fa-file-code"></i>
-
-            <span class="font-medium">
-                Example.java
-            </span>
-
-        </div>
-
-
-        <div class="flex gap-2">
-
-            <button
-                class="border border-gray-600
-                       rounded-md px-3 py-1
-                       text-xs md:text-sm
-                       hover:bg-[#15191f]">
-
-                <i class="fa-regular fa-copy mr-1"></i>
-                Copy
-
-            </button>
-
-        </div>
-
-    </div>
-
-
-    <div class="mx-2 md:mx-10
-                overflow-x-auto
-                border border-t-0
-                border-gray-700
-                rounded-b-lg
-                bg-[#0d1117]">
-
-        <table class="w-full
-                      text-xs md:text-sm
-                      font-mono">
-
-         
-
-               
-
-                <tr>
-
-                   
-                    <td class="select-none
-                               px-4 py-1
-                               text-right
-                               text-gray-600
-                               border-r border-gray-800">
-
-                        1
-
-                    </td>
-
-                   
-                    <td class="px-4 py-1
-                               whitespace-pre">
-
-                        <code>
-                            // File content
-                        </code>
-
-                    </td>
-
-                </tr>
-
-            
-
-        </table>
-
-    </div>
-
-</main>
-
-</html>
+	<!DOCTYPE html>
+	
+	<html th:replace="~{fragments/repository-nav::layout(~{::main})}">
+	
+	<main class="col-span-1 md:col-span-4">
+	
+	    <div class="border-b border-gray-700 p-3">
+	
+	        <div class="text-sm md:text-xl">
+	            <span>Owner</span>
+	            /
+	            <span>Repository Name</span>
+	        </div>
+	
+	        <div class="mt-2 text-xs md:text-sm text-gray-400">
+	
+	            <span>
+	                Branch:
+	                <span class="text-gray-200">main</span>
+	            </span>
+	
+	            <span class="mx-2">•</span>
+	
+	            <span>
+	                Commit:
+	                <span class="text-gray-200">abc1234</span>
+	            </span>
+	
+	        </div>
+	
+	    </div>
+	
+	
+	    <div class="mx-2 md:mx-10 my-4
+	                border border-gray-700 rounded-lg
+	                px-4 py-3
+	                overflow-x-auto whitespace-nowrap">
+	
+	        <i class="fa-solid fa-code mr-2"></i>
+	
+	        <a class="hover:text-blue-400">
+	            Repository
+	        </a>
+	
+	        <span class="mx-2 text-gray-500">/</span>
+	
+	        <a class="hover:text-blue-400">
+	            src
+	        </a>
+	
+	        <span class="mx-2 text-gray-500">/</span>
+	
+	        <a class="hover:text-blue-400">
+	            main
+	        </a>
+	
+	        <span class="mx-2 text-gray-500">/</span>
+	
+	        <span class="text-gray-300">
+	            Example.java
+	        </span>
+	
+	    </div>
+	
+	
+	    <div class="mx-2 md:mx-10
+	                flex flex-col sm:flex-row
+	                justify-between gap-3
+	                border border-gray-700
+	                rounded-t-lg
+	                bg-[#111827]
+	                px-4 py-3">
+	
+	        <div class="flex items-center gap-3">
+	
+	            <i class="fa-regular fa-file-code"></i>
+	
+	            <span class="font-medium" th:text="${fileName}">
+	                Example.java
+	            </span>
+	
+	        </div>
+	
+	
+	        <div class="flex gap-2">
+	
+	            <button
+	                class="border border-gray-600
+	                       rounded-md px-3 py-1
+	                       text-xs md:text-sm
+	                       hover:bg-[#15191f]">
+	
+	                <i class="fa-regular fa-copy mr-1"></i>
+	                Copy
+	
+	            </button>
+	
+	        </div>
+	
+	    </div>
+	
+	
+	    <div class="mx-2 md:mx-10
+	                overflow-x-auto
+	                border border-t-0
+	                border-gray-700
+	                rounded-b-lg
+	                bg-[#0d1117]">
+	
+	        <table class="w-full
+	                      text-xs md:text-sm
+	                      font-mono">
+	
+	         
+	
+	               
+	
+	                <tr>
+	
+	                   
+	                    <td class="select-none
+	                               px-4 py-1
+	                               text-right
+	                               text-gray-600
+	                               border-r border-gray-800">
+	
+	                        1
+	
+	                    </td>
+	
+	                   
+	                    <td class="px-4 py-1
+	                               whitespace-pre">
+	
+	                        <code th:text="${code}">
+	                            // File content
+	                        </code>
+	
+	                    </td>
+	
+	                </tr>
+	
+	            
+	
+	        </table>
+	
+	    </div>
+	
+	</main>
+	
+	</html>

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html th:replace="~{fragments/repository-nav::layout(~{::main})}">
+
+<main class="col-span-1 md:col-span-4">
+
+    <!-- Header -->
+    <div class="border-b border-gray-700 p-4">
+
+        <h1 class="text-xl md:text-2xl font-semibold">
+            Create Pull Request
+        </h1>
+
+        <p class="text-xs md:text-sm text-gray-400 mt-1">
+            Compare your changes and create a pull request.
+        </p>
+
+    </div>
+
+
+    <!-- Pull Request Form -->
+    <form class="mx-2 md:mx-10 my-5">
+    
+		<div class="my-2">
+
+                <label class="block text-sm mb-2">
+                    Repository
+                </label>
+
+                <select
+                    name="Repository"
+                    id="repository" 
+                    class="w-full px-3 py-2
+                           border border-gray-700
+                           rounded-md
+                           bg-[#080d18]
+                           outline-none">
+                           
+                    <option value="" selected>Choose repository</option>       
+
+                    <option th:each="repo : ${reposit}"
+            		th:value="${repo.id}"
+            		th:text="${repo.name}">
+                        Repository 1
+                    </option>
+
+                </select>
+
+            </div>
+		
+        <!-- Branch Selection -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+            <!-- Source Branch -->
+            <div>
+
+                <label class="block text-sm mb-2">
+                    Source branch
+                </label>
+
+                <select
+                    name="sourceBranch"
+                    id="sourceBranch"
+                    class="w-full px-3 py-2
+                           border border-gray-700
+                           rounded-md bg-[#080d18]
+                            
+                           outline-none">
+
+                    <option value="" selected>
+                        Select Source branch
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Target Branch -->
+            <div>
+
+                <label class="block text-sm mb-2">
+                    Select Target branch
+                </label>
+
+                <select
+                    name="targetBranch"
+                    id="targetBranch"
+                    class="w-full px-3 py-2
+                           border border-gray-700
+                           rounded-md bg-[#080d18]	
+                           
+                           outline-none">
+
+                    <option value="" selected>
+                        Select target branch
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- Comparison -->
+        <div class="mt-4
+                    border border-gray-700
+                    rounded-lg
+                    p-4">
+
+            <div class="flex items-center
+                        justify-between gap-3">
+
+                <div>
+
+                    <h2 class="font-medium">
+                        Changes
+                    </h2>
+
+                    <p class="text-xs text-gray-400 mt-1">
+                        Review changes before creating the pull request.
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="px-3 py-2
+                           border border-gray-600
+                           rounded-md
+                           text-sm
+                           hover:bg-[#15191f]" id="compareChange">
+
+                    Compare
+
+                </button>
+
+            </div>
+
+
+            <!-- Comparison Summary -->
+            <div class="mt-4
+                        flex flex-col gap-4
+                        text-sm text-gray-400" id="summary">
+
+                <span>
+                   
+                </span>
+
+                <span class="text-green-400">
+                    
+                </span>
+
+                <span class="text-red-400">
+                  
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Title -->
+        <div class="mt-5">
+
+            <label class="block text-sm mb-2">
+                Title
+            </label>
+
+            <input
+                type="text"
+                name="title"
+                id="title"
+                placeholder="Pull request title"
+                class="w-full px-3 py-2
+                       border border-gray-700
+                       rounded-md
+                       bg-transparent
+                       outline-none
+                       focus:border-gray-500" required>
+
+        </div>
+
+
+        <!-- Description -->
+        <div class="mt-4">
+
+            <label class="block text-sm mb-2">
+                Description
+            </label>
+
+            <textarea
+                name="description"
+                id="description"
+                rows="6"
+                placeholder="Describe your changes..."
+                class="w-full px-3 py-2
+                       border border-gray-700
+                       rounded-md
+                       bg-transparent
+                       outline-none
+                       resize-y
+                       focus:border-gray-500" required></textarea>
+
+        </div>
+
+
+        <!-- Reviewer -->
+        <div class="mt-4">
+
+            <label class="block text-sm mb-2">
+                Reviewers
+            </label>
+
+            <select
+                name="reviewers"
+                multiple
+                class="w-full px-3 py-2
+                       border border-gray-700
+                       rounded-md
+                       bg-transparent
+                       outline-none">
+
+                <option value="user1">
+                    Developer 1
+                </option>
+
+            </select>
+
+            <p class="text-xs text-gray-500 mt-1">
+                Select reviewers for this pull request.
+            </p>
+
+        </div>
+
+
+        <!-- Submit -->
+        <div class="mt-5 flex justify-end">
+
+            <button
+                type="button"
+                id="submit"
+                class="px-4 py-2
+                       border border-gray-600
+                       rounded-md
+                       hover:bg-[#15191f] cursor-pointer">
+
+                <i class="fa-solid fa-code-pull-request mr-2"></i>
+
+                Submit pull request
+
+            </button>
+
+        </div>
+
+    </form>
+    
+    <script type="text/javascript">
+    	const repository=document.getElementById("repository");
+    	const sourceBranch = document.getElementById("sourceBranch");
+    	const targetBranch = document.getElementById("targetBranch");
+    	
+    	
+    	repository.addEventListener("change",async()=>{
+    		const repositoryId = repository.value;
+    		console.log(repositoryId);
+    		const response=await fetch(`/api/branch/${repositoryId}`,{
+    			method:"GET"
+    		});
+    		
+    		const result = await response.json();
+        	
+        	
+        	
+        	result.forEach(branch => {
+
+        	    const sourceOption = document.createElement("option");
+        	    sourceOption.value = branch.branchName;
+        	    sourceOption.textContent = branch.branchName;
+
+        	    sourceBranch.appendChild(sourceOption);
+
+
+        	    const targetOption = document.createElement("option");
+        	    targetOption.value = branch.branchName;
+        	    targetOption.textContent = branch.branchName;
+
+        	    targetBranch.appendChild(targetOption);
+
+        	});
+    		
+    	});
+    	
+    	const compareChange=document.getElementById("compareChange");
+    	compareChange.addEventListener("click",async()=>{
+    		const repositoryId = repository.value;
+    		const source = sourceBranch.value;
+    		const target = targetBranch.value;
+    		if(source===target){
+    			alert("select different branches");
+    			window.location.reload();
+    			return;
+    		}
+    		
+    		const response=await fetch(`/api/branch/${repositoryId}/compare?source=${encodeURIComponent(source)}&target=${encodeURIComponent(target)}`,{
+    			method:"GET"
+    		})
+    		
+    		const summary=document.getElementById("summary");
+    		summary.innerHTML="";
+    		const result = await response.json();
+    		
+    		const count = document.createElement("span");
+    		count.textContent = result.length + " files changed";
+    		summary.append(count);
+    		
+    		result.forEach(file=>{
+    			const span=document.createElement("span");
+    			
+    			span.textContent=file[0] + " " + file[1];
+    			
+    			summary.append(span);
+    			
+    		})
+    		
+    		
+    	})
+    	
+    	
+		
+		const btn=document.getElementById("submit");
+		
+		btn.addEventListener("click",async()=>{
+			
+			const repoId=repository.value;
+	    	const source = sourceBranch.value;
+			const target = targetBranch.value;
+			const description=document.getElementById("description").value;
+			const title=document.getElementById("title").value;
+			
+			const data = {
+			        repositoryId: repoId,
+			        sourceBranch: source,
+			        targetBranch: target,
+			        title: title,
+			        description: description
+			    };
+			
+			const response=await fetch(`/api/pullRequest/create`,{
+				method:"POST",
+				headers: {
+		            "Content-Type": "application/json"
+		        },
+		        body: JSON.stringify(data)
+			})
+			
+			const result=await response.text();
+			if(result===""){
+				alert("Pull request created Successfully")
+				window.location.href="/pulls";
+			}
+			else{
+				alert(result)
+				window.location.reload();
+			}
+		})
+		
+    	
+    	
+    	
+    	
+    </script>
+
+</main>
+
+</html>

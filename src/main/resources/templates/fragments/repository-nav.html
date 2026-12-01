@@ -4,34 +4,35 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Repositories</title>
-    <link href="/css/output.css" rel="stylesheet">
-    <link href="/css/all.css" rel="stylesheet">
+    <link href="/CSS/output.css" rel="stylesheet">
+    <link href="/CSS/all.css" rel="stylesheet">
   </head>
   <body>
   		<div class="text-white bg-[#080d18] bg-[radial-gradient(ellipse_at_50%_75%,rgba(0,180,210,0.35)_0%,rgba(0,120,150,0.18)_30%,transparent_65%),radial-gradient(ellipse_at_0%_90%,rgba(70,30,180,0.35)_0%,transparent_35%),radial-gradient(ellipse_at_100%_90%,rgba(20,80,180,0.35)_0%,transparent_35%)]">
-  			<div class="border-b grid grid-cols-2 md:grid-cols-3 top-0 sticky bg-[#080d18] w-full" >
-  				<div class="flex items-center gap-1 md:gap-5 p-1 md:p-3 text-lg md:text-2xl col-span-1">
+  			<div class="border-b flex justify-between top-0 sticky bg-[#080d18] w-full" >
+  				<div class="flex items-center gap-1 md:gap-5 p-1 md:p-3 text-lg md:text-2xl ">
   					<div class="p-1 px-2 border rounded-md md:hidden" id="sidebar"><i class="fa-solid fa-bars"></i></div>
   					<div class="p-1"><i class="fa-brands fa-github"></i></div>
   					<div class="">Repository</div>
   				</div>
-  				<div class="md:col-span-1 hidden md:block"></div>
-  				<div class="flex items-center  md:gap-4 text-sm md:text-xl col-span-1 py-2 ">
+  				
+  				<div class="flex items-center justify-around md:gap-4 text-sm md:text-xl  py-2 ">
   					<div>
   						<input type="search" class="outline-none border rounded-xl px-2 md:px-3 py-1 w-2/3" placeholder="Search...">
   					</div>
-  					<div id="profile-1">
+  					<div id="profile-1" >
   						<i class="fa-regular fa-circle-user text-lg md:text-4xl pt-1 mx-1"></i>	
   					</div>
-  					<div class="md:pt-1 text-lg mr-2 md:text-2xl relative hover:cursor-pointer" id="profile">
+  					<div class="md:pt-1 text-lg mr-2 md:text-2xl relative hover:cursor-pointer" id="profile" th:text="${reposit.owner.displayName}">
   						Name
   					</div>
   					<div class="absolute right-2 md:right-5 bg-[#080d18] border rounded-xl top-13 md:top-16 p-2 px-4 hidden" id="profile-item">
   						<ul>
-  							<li class="hover:bg-[#15191f] p-1 rounded-md"> <a><i class="fa-regular fa-user mx-2"></i>Profile</a> </li>
-  							<li class="hover:bg-[#15191f] p-1 rounded-md"> <a><i class="fa-solid fa-box-archive mx-2"></i>Repositories</a> </li>
-  							<li class="hover:bg-[#15191f] p-1 rounded-md"> <a><i class="fa-solid fa-envelope mx-2"></i>Email verification</a> <span><i class="fa-regular fa-square-check mx-2"></i></span> </li>
-  							<li class="hover:bg-[#15191f] p-1 rounded-md"> <a><i class="fa-solid fa-right-from-bracket mx-2"></i>Log Out</a> </li>
+  							<li class="hover:bg-[#15191f] p-1 rounded-md"> <a href="/profile"><i class="fa-regular fa-user mx-2"></i>Profile</a> </li>
+  							<li class="hover:bg-[#15191f] p-1 rounded-md"> <a  href="/repositories"><i class="fa-solid fa-box-archive mx-2"></i>Repositories</a> </li>
+  							<li class="hover:bg-[#15191f] p-1 rounded-md"> <a href="/forgot-Password"><i class="fa-solid fa-box-archive mx-2"></i>Update Password</a> </li>
+  							<li th:if="${session.loggedInUser!=null}" class="hover:bg-[#15191f] p-1 rounded-md"> <a><i  class="fa-solid fa-envelope mx-2"></i>Email verification</a> <span th:if="${session.loggedInUser.status=='verified'}"><i class="fa-regular fa-square-check mx-2"></i></span> <span th:unless="${session.loggedInUser.status=='verified'}"><i class="fa-solid fa-exclamation text-yellow-200"></i></span> </li>
+  							<li class="hover:bg-[#15191f] p-1 rounded-md"> <a href="/logout"><i class="fa-solid fa-right-from-bracket mx-2"></i>Log Out</a> </li>
   						</ul>
   					</div>
   					<div id="signin" class="hidden" >
@@ -43,20 +44,20 @@
   			<div class="grid grid-cols-1 md:grid-cols-5" >
   				<div class="col-span-1 bg-[#080d18]  hidden md:block text-left px-3 h-screen" id="sidebar-items">
   					<ul class="flex flex-col gap-5 mt-4">
-  						<li class="hover:bg-[#15191f] p-1 rounded-md"> <a><i class="fa-solid fa-gauge-high mx-2"></i>Dashboard</a> </li>
+  						<li class="hover:bg-[#15191f] p-1 rounded-md"> <a href="/"><i class="fa-solid fa-gauge-high mx-2"></i>Dashboard</a> </li>
   						<li id="repo" class="hover:bg-[#15191f] hover:cursor-pointer p-1 rounded-md"> <a ><i class="fa-solid fa-code-branch mx-2"></i>Repositories</a>
   							<ul id="repo-item" class="hidden list-none flex flex-col gap-3 bg-[#15191f] mt-3 rounded-xl ">
-  								<li  class="bg-[#15191f] p-1 rounded-md"> <a><i class="fa-solid fa-box-archive mx-2"></i>My repositories</a> </li>
+  								<li  class="bg-[#15191f] p-1 rounded-md"> <a href="/repositories"><i class="fa-solid fa-box-archive mx-2"></i>My repositories</a> </li>
 		  						<li  class="bg-[#15191f] p-1 rounded-md"> <a><i class="fa-solid fa-star mx-2"></i>Starred</a> </li>
 		  						<li  class="bg-[#15191f] p-1 rounded-md"> <a><i class="fa-solid fa-eye mx-2"></i>Watched</a> </li>
   							</ul>
   						</li>
   						
-  						<li class="hover:bg-[#15191f] p-1 rounded-md"> <a><i class="fa-solid fa-code-pull-request mx-2"></i>Pull Requests</a> </li>
+  						<li class="hover:bg-[#15191f] p-1 rounded-md"> <a href="/pulls"><i class="fa-solid fa-code-pull-request mx-2"></i>Pull Requests</a> </li>
   						<li class="hover:bg-[#15191f] p-1 rounded-md"> <a><i class="fa-solid fa-circle-exclamation mx-2"></i>Issues</a> </li>
   						<li class="hover:bg-[#15191f] p-1 rounded-md"> <a><i class="fa-solid fa-users mx-2"></i>Organizations</a> </li>
   						<li class="hover:bg-[#15191f] p-1 rounded-md"> <a><i class="fa-solid fa-chart-line mx-2"></i>Activity</a> </li>
-  						<li class="hover:bg-[#15191f] p-1 rounded-md"> <a><i class="fa-solid fa-gear mx-2"></i>Settings</a> </li>
+  						<li class="hover:bg-[#15191f] p-1 rounded-md"> <a href="/setting"><i class="fa-solid fa-gear mx-2"></i>Settings</a> </li>
   					</ul>
   				</div>
   				<div class="col-span-1 md:col-span-4" >

@@ -1,8 +1,207 @@
 <html th:replace="~{fragments/nav::layout(~{::main})}">
-	<body>
-		<main >
-			This is dashboard
-				
-		</main>
-	</body>
+
+<main class="p-4 md:p-8">
+
+    <!-- Welcome -->
+    <div class="mb-6">
+        <h1 class="text-2xl md:text-3xl font-semibold" th:if="${session.loggedInUser!=null}">
+            Welcome, <span th:text="${session.loggedInUser.displayName}">User Name</span>
+        </h1>
+
+        <p class="text-sm text-gray-400 mt-1">
+            Here's what's happening in your repositories.
+        </p>
+    </div>
+
+
+    <!-- Notifications -->
+    <div class="border border-gray-700 rounded-lg p-4 mb-6">
+
+        <div class="flex justify-between items-center">
+
+            <div>
+                <h2 class="font-medium">
+                    Notifications
+                </h2>
+
+                <p class="text-sm text-gray-400 mt-1">
+                    You have 0 unread notifications.
+                </p>
+            </div>
+
+            <a href="#" class="text-sm">
+                View notifications
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Your Repositories -->
+    <section class="mb-8">
+
+        <div class="flex justify-between items-center mb-3">
+
+            <h2 class="text-xl font-semibold">
+                Your Repositories
+            </h2>
+
+            <a href="/repositories" class="text-sm">
+                View all
+            </a>
+
+        </div>
+
+
+        <!-- Backend provides repositories[] -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" >
+
+            <div class="border border-gray-700
+                        rounded-lg p-4" th:each="repo:${repositories}">
+
+                <a th:href="@{/repository/{id}(id=${repo.id})}"
+                   class="font-medium hover:underline" th:text="${repo.name}">
+                    Repository Name
+                </a>
+
+                <span class="text-xs border
+                             rounded px-2 py-1 ml-2" th:text="${repo.visiblity}">
+                    public
+                </span>
+
+                <p class="text-sm text-gray-400 mt-2" th:text="${#temporals.format(repo.createdAt, 'dd MMM yyyy HH:mm')}">
+                    Repository description
+                </p>
+
+                <div class="flex gap-4
+                            text-xs text-gray-500 mt-4">
+
+                    <span>
+                        <i class="fa-regular fa-star"></i>
+                        0
+                    </span>
+
+                    <span>
+                        <i class="fa-solid fa-code-branch"></i>
+                        main
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Pull Requests + Issues -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+
+        <!-- Open Pull Requests -->
+        <section class="border border-gray-700
+                        rounded-lg">
+
+            <div class="flex justify-between
+                        items-center p-4
+                        border-b border-gray-700">
+
+                <h2 class="font-semibold">
+                    Open Pull Requests
+                </h2>
+
+                <a href="/pulls" class="text-sm">
+                    View all
+                </a>
+
+            </div>
+
+
+            <!-- Backend provides pullRequests[] -->
+            <div class="p-4 border-b border-gray-800" th:each="pull:${pullRequests}">
+
+                <a th:href="@{/pull/{id}(id=${pull.id})}"
+                   class="font-medium hover:underline" th:text="${pull.title}">
+                    Add authentication feature
+                </a>
+
+                <div class="text-xs text-gray-500 mt-2">
+                    # <span th:text="${pull.id}"></span> · <span th:text="${pull.sourceBranch}"></span> → <span th:text="${pull.targetBranch}"></span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Assigned Issues -->
+        <section class="border border-gray-700
+                        rounded-lg">
+
+            <div class="flex justify-between
+                        items-center p-4
+                        border-b border-gray-700">
+
+                <h2 class="font-semibold">
+                    Assigned Issues
+                </h2>
+
+                <a href="#" class="text-sm">
+                    View all
+                </a>
+
+            </div>
+
+
+            <!-- Backend provides issues[] -->
+            <div class="p-4 border-b border-gray-800">
+
+                <a href="#"
+                   class="font-medium hover:underline">
+                    Fix login validation
+                </a>
+
+                <div class="text-xs text-gray-500 mt-2">
+                    #21 · Open
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- Recent Activity -->
+    <section class="border border-gray-700
+                    rounded-lg mb-8">
+
+        <div class="p-4 border-b border-gray-700">
+
+            <h2 class="font-semibold">
+                Recent Activity
+            </h2>
+
+        </div>
+
+
+        <!-- Backend provides activity[] -->
+        <div class="p-4 border-b border-gray-800" th:each="activity:${activities}">
+
+            <div class="text-sm" th:text="${activity.title}">
+                Activity description
+            </div>
+
+            <div class="text-xs text-gray-500 mt-1" th:text="${#temporals.format(activity.time, 'dd MMM yyyy HH:mm')}">
+                timestamp
+            </div>
+
+        </div>
+
+    </section>
+
+
+</main>
+
 </html>

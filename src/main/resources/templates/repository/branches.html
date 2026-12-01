@@ -7,9 +7,9 @@
     <div class="border-b border-gray-700 p-3">
 
         <div class="text-sm md:text-xl">
-            <span>Owner</span>
+            <span th:text="${user.displayName}">Owner</span>
             /
-            <span>Repository Name</span>
+            <span th:text="${reposit.name}">Repository Name</span>
         </div>
 
     </div>
@@ -33,8 +33,7 @@
         </div>
 
 
-        <button
-            type="button"
+        <a th:href="@{/branch/{id}(id=${reposit.id})}"
             class="px-3 py-2
                    rounded-md
                    border border-gray-600
@@ -43,7 +42,7 @@
             <i class="fa-solid fa-plus mr-2"></i>
             New branch
 
-        </button>
+        </a>
 
     </div>
 
@@ -90,14 +89,14 @@
 
         <div class="border-b border-gray-800
                     p-4
-                    hover:bg-[#15191f]">
+                    ">
 
             <div class="flex flex-col md:flex-row
                         md:items-center
-                        md:justify-between
-                        gap-3">
+                        md:justify-between hover:bg-[#15191f] border px-3 py-1 m-2 rounded-lg
+                        gap-3" th:each="branch:${branches}">
 
-                <div class="flex items-center gap-3">
+                <div class="flex items-center gap-3  ">
 
                     <i class="fa-solid fa-code-branch"></i>
 
@@ -105,7 +104,7 @@
 
                         <a href="#"
                            class="font-medium
-                                  hover:text-blue-400">
+                                  hover:text-blue-400" th:text="${branch.branchName}">
 
                             main
 
@@ -126,31 +125,8 @@
 
                 <div class="flex flex-wrap gap-2">
 
-                    <span class="px-2 py-1
-                                 border border-gray-600
-                                 rounded-md
-                                 text-xs">
-
-                        Current
-
-                    </span>
-
-
-                    <button
-                        type="button"
-                        class="px-3 py-1
-                               border border-gray-600
-                               rounded-md
-                               text-xs
-                               hover:bg-[#111827]">
-
-                        Switch
-
-                    </button>
-
-
-                    <button
-                        type="button"
+                    <a
+                         href="/create"
                         class="px-3 py-1
                                border border-gray-600
                                rounded-md
@@ -159,11 +135,12 @@
 
                         Compare
 
-                    </button>
+                    </a>
 
 
                     <button
                         type="button"
+                        th:onclick="|deleteBranch(${branch.id}, ${reposit.id})|"
                         class="px-3 py-1
                                border border-red-800
                                text-red-400
@@ -183,6 +160,26 @@
         </div>
 
     </div>
+    <script type="text/javascript">
+    	async function deleteBranch(id1,id2){
+    		if(confirm("Are you sure you want to delete this branch")){
+    			const response=await fetch(`/api/branch/deleteBranch/${id1}/${id2}`,{
+        			method:"DELETE"
+        		})
+        		const result=await response.text();
+        		if(result===""){
+        			alert("Branch deleted successfully");
+        			window.location.href="/branches/"+id2;
+        		}
+        		else{
+        			alert(result);
+        			window.location.reload();
+        		}
+    		}
+    		
+    		
+    	}
+    </script>
 
 </main>
 

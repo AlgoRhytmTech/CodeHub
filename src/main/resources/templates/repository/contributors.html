@@ -1,0 +1,376 @@
+	
+	<!DOCTYPE html>
+	<html lang="en" xmlns:th="http://www.thymeleaf.org">
+	
+	<head>
+	    <meta charset="UTF-8">
+	    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	
+	    <title>Collaborators | CodeHub</title>
+	
+	    <link rel="stylesheet" href="/css/output.css">
+	
+	    <link rel="stylesheet"
+	          href="/css/all.css">
+	</head>
+	
+	<body class="min-h-screen bg-[#080d18] text-white">
+	
+	<div class="max-w-5xl mx-auto px-5 py-10">
+	
+	    <!-- Header -->
+	    <div class="flex items-center justify-between mb-8">
+	
+	        <div>
+	            <h1 class="text-3xl font-bold">
+	                Repository Collaborators
+	            </h1>
+	
+	            <p class="text-gray-400 mt-2">
+	                Manage who can access your repository.
+	            </p>
+	        </div>
+	
+	        <a th:href="@{/repository/{id}(id=${reposit.id})}"
+	           class="px-4 py-2 rounded-lg border border-gray-700
+	                  hover:bg-gray-800 transition">
+	            <i class="fa-solid fa-arrow-left mr-2"></i>
+	            Back
+	        </a>
+	
+	    </div>
+	
+	
+	    <!-- Repository Information -->
+	    <div class="bg-[#111b2a] border border-gray-800 rounded-xl p-5 mb-8">
+	
+	        <div class="flex items-center gap-3">
+	
+	            <i class="fa-solid fa-folder-open  text-2xl"></i>
+	
+	            <div>
+	                <h2 class="text-xl font-semibold"
+	                    th:text="${reposit.name}">
+	                    Repository Name
+	                </h2>
+	
+	                <p class="text-sm text-gray-400">
+	                    Collaborator access settings
+	                </p>
+	            </div>
+	
+	        </div>
+	
+	    </div>
+	
+	
+	    <!-- Add Collaborator -->
+	    <div class="bg-[#111b2a] border border-gray-800 rounded-xl p-6 mb-8" th:if="${session.loggedInUser != null and
+	        reposit.owner.id == session.loggedInUser.id}"> 
+	
+	        <h2 class="text-xl font-semibold mb-2">
+	            <i class="fa-solid fa-user-plus  mr-2"></i>
+	            Add Collaborator
+	        </h2>
+	
+	        <p class="text-gray-400 text-sm mb-5">
+	            Search for a CodeHub user and assign repository permissions.
+	        </p>
+	
+	        <!-- We'll connect this form to the search and add APIs next -->
+	
+	        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+	
+	            <input type="text"
+	                   id="username"
+	                   placeholder="Search username or email"
+	                   class="md:col-span-2 w-full bg-[#080d18]
+	                          border border-gray-700 rounded-lg px-4 py-3
+	                          outline-none focus:border">
+	
+	            <select id="permission"
+	                    class="w-full bg-[#080d18] border border-gray-700
+	                           rounded-lg px-4 py-3 outline-none
+	                           focus:border">
+	
+	                <option value="Read">READ</option>
+	                <option value="Write">WRITE</option>
+	
+	            </select>
+	
+	        </div>
+	        
+	        <ul id="search" th:attr="data-repository-id=${reposit.id}" class="my-2 md:col-span-2 w-2/3 bg-[#080d18]
+	                          border border-gray-700 rounded-lg px-4 py-3
+	                          outline-none focus:border hidden">
+	        	<li>No Users Found</li>
+	        </ul>
+	
+	        <button type="button"
+			        id="addCollaborator"
+			        disabled
+			        class="mt-4 px-6 py-3 rounded-lg
+			               border font-semibold opacity-50 cursor-not-allowed">
+			    <i class="fa-solid fa-plus mr-2"></i>
+			    Add Collaborator
+			</button>
+	
+	        <p class="text-xs text-gray-500 mt-3">
+	            User search and assignment will be enabled in the next step.
+	        </p>
+	
+	    </div>
+	
+	
+	    <!-- Existing Collaborators -->
+	    <div class="bg-[#111b2a] border border-gray-800 rounded-xl p-6">
+	
+	        <div class="flex items-center justify-between mb-5">
+	
+	            <h2 class="text-xl font-semibold">
+	                Current Collaborators
+	            </h2>
+	
+	            <span class="text-sm text-gray-400"
+	                  th:text="${collaborators.size()} + ' members'">
+	                0 members
+	            </span>
+	
+	        </div>
+	
+	
+	        <div th:if="${#lists.isEmpty(collaborators)}"
+	             class="text-center py-12">
+	
+	            <i class="fa-solid fa-users text-4xl text-gray-600 mb-4"></i>
+	
+	            <h3 class="text-lg font-semibold text-gray-300">
+	                No collaborators yet
+	            </h3>
+	
+	            <p class="text-gray-500 text-sm mt-2">
+	                Add users to give them access to this repository.
+	            </p>
+	
+	        </div>
+	
+	
+	        <div th:unless="${#lists.isEmpty(collaborators)}"
+	             class="divide-y divide-gray-800">
+	
+	            <div th:each="collaborator : ${collaborators}"
+	                 class="flex flex-col sm:flex-row sm:items-center
+	                        justify-between gap-4 py-4">
+	
+	                <div class="flex items-center gap-3">
+	
+	                    <div class="w-11 h-11 rounded-full bg-[#080d18]
+	                                flex items-center justify-center
+	                                text-[#01e727]">
+	
+	                        <i class="fa-solid fa-user"></i>
+	
+	                    </div>
+	
+	                    <div>
+	                        <h3 class="font-semibold"
+	                            th:text="${collaborator.user.displayName}">
+	                            User Name
+	                        </h3>
+	
+	                        <p class="text-sm text-gray-400"
+	                           th:text="'@' + ${collaborator.user.userName}">
+	                            @username
+	                        </p>
+	                    </div>
+	
+	                </div>
+	
+	
+	                <div class="flex items-center gap-3">
+	
+	                    <span th:if="${collaborator.type.name() == 'READ'}"
+	                          class="px-3 py-1 rounded-full text-xs
+	                                 bg-blue-500/10 text-blue-400">
+	                        READ
+	                    </span>
+	
+	                    <span th:if="${collaborator.type.name() == 'WRITE'}"
+	                          class="px-3 py-1 rounded-full text-xs
+	                                 bg-green-500/10 text-green-400">
+	                        WRITE
+	                    </span>
+	
+	                </div>
+	
+	            </div>
+	
+	        </div>
+	
+	    </div>
+	
+	</div>
+	
+	<script type="text/javascript">
+			
+
+	const name=document.getElementById("username");
+
+	const type=document.getElementById("permission")
+
+	const search=document.getElementById("search");
+
+	const repositoryId=search.dataset.repositoryId;
+
+	const add=document.getElementById("addCollaborator");
+
+	let selectedUserId=null;
+
+	name.addEventListener("input",async()=>{
+
+	    selectedUserId=null;
+
+	    add.disabled=true;
+
+	    add.classList.add("opacity-50","cursor-not-allowed");
+
+	    console.log(name.value)
+
+	    console.log(type.value)
+
+	    console.log(name.value.length)
+
+	    if(name.value.length==0){
+
+	        search.classList.add("hidden")
+
+	        search.replaceChildren();
+
+	    }
+
+	    else if(name.value.length<2){
+
+	        search.classList.remove("hidden")
+
+	        search.replaceChildren();
+
+	        const li=document.createElement("li");
+
+	        li.textContent="No Users Found";
+
+	        search.appendChild(li);
+
+	    }
+
+	    else{
+
+	        search.classList.remove("hidden")
+
+	        search.replaceChildren();
+
+	        const result=await fetch(`/api/repo/${repositoryId}/users/search?keyword=${encodeURIComponent(name.value)}`,{
+
+	            method:"GET"
+
+	        })
+
+	        if(result.ok){
+
+	            const response=await result.json();
+
+	            search.replaceChildren();
+
+	            if(response.length==0){
+
+	                const li=document.createElement("li");
+
+	                li.textContent="No Users Found";
+
+	                search.appendChild(li);
+
+	            }
+
+	            else{
+
+	                response.forEach(user=>{
+
+	                    const li=document.createElement("li");
+
+	                    li.textContent=user.displayName+" (@"+user.userName+")";
+
+	                    li.className="p-2 rounded cursor-pointer hover:bg-gray-800";
+
+	                    li.addEventListener("click",()=>{
+
+	                        selectedUserId=user.id;
+
+	                        name.value=user.userName;
+
+	                        search.classList.add("hidden");
+
+	                        add.disabled=false;
+
+	                        add.classList.remove("opacity-50","cursor-not-allowed");
+
+	                        console.log("Selected User ID:",selectedUserId);
+
+	                    })
+
+	                    search.appendChild(li);
+
+	                })
+
+	            }
+
+	        }
+
+	        else{
+
+	            search.replaceChildren();
+
+	            const li=document.createElement("li");
+
+	            li.textContent="Unable to search users";
+
+	            search.appendChild(li);
+
+	        }
+
+	    }
+
+	})
+	
+	const btn=document.getElementById("addCollaborator");
+
+		btn.addEventListener("click",async()=>{
+		    if(selectedUserId==null){
+		        alert("Please select a user first");
+		        return;
+		    }
+		
+		    const result=await fetch(`/api/repo/${repositoryId}/collaborator`,{
+		        method:"POST",
+		        headers:{
+		            "Content-Type":"application/json"
+		        },
+		        body:JSON.stringify({
+		            userId:selectedUserId,
+		            permission:type.value
+		        })
+		    });
+		
+		    if(result.ok){
+		        alert("Collaborator added successfully");
+		        location.reload();
+		    }
+		    else{
+		        const response=await result.text();
+		        alert(response || "Unable to add collaborator");
+		    }
+		})
+
+		
+	</script>
+	
+	</body>
+	</html>

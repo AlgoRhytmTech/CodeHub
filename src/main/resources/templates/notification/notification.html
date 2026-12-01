@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+
+<html th:replace="~{fragments/layout::layout(~{::main})}">
+
+<main class="p-4 md:p-8">
+
+    <!-- Header -->
+    <div class="border-b border-gray-700 pb-5 mb-5">
+
+        <h1 class="text-2xl md:text-3xl font-semibold">
+            Notifications
+        </h1>
+
+        <p class="text-sm text-gray-400 mt-1">
+            Recent activity and updates.
+        </p>
+
+    </div>
+
+
+    <!-- Notification List -->
+    <div class="border border-gray-700 rounded-lg">
+
+        <!-- Backend provides notifications[] -->
+        <a href="#"
+           class="flex items-start gap-3 p-4
+                  border-b border-gray-700
+                  hover:bg-[#15191f]">
+
+            <!-- Actor Avatar -->
+            <img src="#"
+                 alt="Actor"
+                 class="w-10 h-10 rounded-full
+                        object-cover">
+
+            <div class="flex-1">
+
+                <div class="text-sm">
+
+                    <span class="font-medium">
+                        Username
+                    </span>
+
+                    <span class="text-gray-400">
+                        opened a pull request
+                    </span>
+
+                </div>
+
+                <div class="text-sm mt-1">
+                    Pull request title
+                </div>
+
+                <div class="text-xs text-gray-500 mt-2">
+                    10 minutes ago
+                </div>
+
+            </div>
+
+            <!-- Unread indicator -->
+            <span class="w-2 h-2 rounded-full
+                         bg-blue-500 mt-2">
+            </span>
+
+        </a>
+
+    </div>
+
+
+    <!-- No Notifications -->
+    <div th:if="${notifications.isEmpty()}"
+         class="p-8 text-center text-gray-500">
+
+        No notifications.
+
+    </div>
+
+</main>
+
+</html>
